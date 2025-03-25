@@ -18,8 +18,19 @@ class Footer_Link {
 	public static function footer_output($placement_selector) {
 		if ( Helper::get_setting( 'enable_footer_link', 0 ) == 1 ) {
 			$placement_options = esc_attr( Helper::get_setting( 'footer_placement_options', 'auto_insert' ) );		
-			$link_text   = esc_html( Helper::get_setting( 'footer_link_text', 'Made by Acknowledgify' ) );
-			$link_url    = esc_url( Helper::get_setting( 'footer_link_url', 'https://youragency.com' ) );
+			$link_text = wp_kses( 
+				Helper::get_setting( 'footer_link_text', 'Powered by <strong>Made Neat</strong>' ), 
+				array( 
+					'strong' => array(), 
+					'em'     => array(), 
+					'b'      => array(), 
+					'i'      => array(), 
+					'u'      => array(),
+					'span'   => array( 'class' => true ), // Allow class attribute in span
+   					'div'    => array( 'class' => true ), // Allow class attribute in div
+				) 
+			);
+			$link_url  = esc_url( Helper::get_setting( 'footer_link_url', 'https://madeneat.com' ) );
 			$custom_class = esc_attr( Helper::get_setting( 'footer_custom_class', '' ) );
 			
 			$output = '<div class="ack-footer-link ' . esc_attr( $custom_class );

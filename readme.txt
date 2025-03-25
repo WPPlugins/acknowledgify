@@ -4,7 +4,7 @@ Tags: acknowledgments, meta tags, footer links, humans.txt, credits
 Requires at least: 6.4
 Tested up to: 6.7
 Requires PHP: 8.0 
-Stable tag: 1.0  
+Stable tag: 1.1.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 Website: https://acknowledgify.com/
@@ -25,6 +25,7 @@ Key features include:
   - **PHP Snippet**: Manually insert the acknowledgment via `<?php if (function_exists('acknowledgify_display_madeby_footer')) { echo acknowledgify_display_madeby_footer(); } ?>`.
 * **Lightweight & Compatible** – Designed for performance, fully compatible with WordPress 6.0+ and PHP 8.0+.
 * **Built to be Translated** – Includes translations and supports further multilingual setups.
+* **Export/Import Features** – Simplify plugin setup across multiple websites with seamless export and import functionality.
 
 With Acknowledgify, you can showcase your work in a non-intrusive way while maintaining flexibility over how and where the acknowledgment appears.
 
@@ -69,8 +70,12 @@ Acknowledgify provides three flexible options for inserting the footer acknowled
 5. Plugin settings page - Footer link PHP snippet option.
 
 == Changelog ==
+= 1.1.0 =
+* Added Export/Import feature to easily back up and restore plugin settings.
+* Upgraded the plugin interface for a modern and user-friendly experience.
+* Enabled basic HTML tags in the "Display Text" field for Footer Link Settings.
 
-= 1.0 =
+= 1.0.0 =
 * Initial release.
 
 == Links ==

@@ -20,6 +20,11 @@
             return `${label}: ${value}\n`;
         }
 
+        //Check in General Settings
+        $('#acknowledgify_enable_humans_txt, #acknowledgify_enable_meta_tags, #acknowledgify_enable_footer_link').on('change', function() {
+            $(this).attr('data-toggle', $(this).is(':checked') ? '1' : '0');
+        });
+
         // Toggle template forms based on the humans.txt template selection.
         function toggleTemplateForms(){
             var template = $('#humans_template_selector').val();
@@ -152,5 +157,63 @@
             updateCustomPreview();
         }
         $('#copyPasteButton').on('click', copyToCustomTemplateContent);
+
+        $('#acknowledgify_export_button').on('click', function(e) {
+            e.preventDefault();
+            window.location.href = acknowledgify_vars.admin_url + "?action=acknowledgify_export";
+        });
+
+        // Handle file selection for import
+        $('#acknowledgify_import_button').on('click', function(e) {
+            e.preventDefault();
+            $('#acknowledgify_import_input').click(); // Trigger file selection
+        });
+
+        // Handle import when the "Import Settings" button is clicked
+        $('#acknowledgify_import_settings_button').on('click', function(e) {
+            //e.preventDefault();
+    
+            let fileInput = $('#acknowledgify_import_file')[0];
+            let file = fileInput.files[0];
+    
+            if (!file) {
+                alert(acknowledgify_vars.MSG_SELECT_FILE);
+                return;
+            }
+    
+            // Ensure file is a JSON file
+            if (file.type !== "application/json") {
+                alert(acknowledgify_vars.MSG_UPLOAD_VALID_JSON);
+                return;
+            }
+    
+            let reader = new FileReader();
+    
+            reader.onload = function(event) {
+                try {
+                    let jsonData = JSON.parse(event.target.result);
+    
+                    // Send data to server via AJAX
+                    $.ajax({
+                        url: acknowledgify_vars.admin_url + "?action=acknowledgify_import",
+                        type: 'POST',
+                        data: { settings: JSON.stringify(jsonData) },
+                        success: function(response) {
+                            alert(acknowledgify_vars.MSG_IMPORT_SUCCESS);
+                            location.reload();
+                        },
+                        error: function(xhr, status, error) {
+                            console.error('Import failed:', error, xhr.responseText);
+                            alert(acknowledgify_vars.MSG_IMPORT_FAILED);
+                        }
+                    });
+                } catch (err) {
+                    alert(acknowledgify_vars.MSG_INVALID_JSON);
+                    console.error('Parsing error:', err);
+                }
+            };
+    
+            reader.readAsText(file);
+        });
     });
 })(jQuery, window, document);

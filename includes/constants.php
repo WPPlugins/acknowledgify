@@ -79,3 +79,10 @@ define( 'ACKNOWLEDGIFY_META_LABEL_PUBLISHER', 'publisher' );
 define( 'ACKNOWLEDGIFY_META_LABEL_MANAGE', 'managed-by' );
 define( 'ACKNOWLEDGIFY_META_LABEL_POWER', 'powered-by' );
 define( 'ACKNOWLEDGIFY_META_LABEL_ACKNOWLEDGMENT', 'acknowledgment' );
+
+// Define Alert Message
+define( 'ACKNOWLEDGIFY_MSG_SELECT_FILE', 'Please select a JSON file to import.' );
+define( 'ACKNOWLEDGIFY_MSG_UPLOAD_VALID_JSON', 'Please upload a valid JSON file.' );
+define( 'ACKNOWLEDGIFY_MSG_IMPORT_SUCCESS', 'Import successful!' );
+define( 'ACKNOWLEDGIFY_MSG_IMPORT_FAILED', 'Import failed. Check the console for details.' );
+define( 'ACKNOWLEDGIFY_MSG_INVALID_JSON', 'Invalid JSON file. Please check the file format.' );

@@ -32,18 +32,14 @@ class Meta_tags {
             $output .= Helper::generate_meta_tag( ACKNOWLEDGIFY_META_MANAGE, ACKNOWLEDGIFY_META_LABEL_MANAGE );
             $output .= Helper::generate_meta_tag( ACKNOWLEDGIFY_META_POWER, ACKNOWLEDGIFY_META_LABEL_POWER );
             $output .= Helper::generate_meta_tag( ACKNOWLEDGIFY_META_ACKNOWLEDGMENT, ACKNOWLEDGIFY_META_LABEL_ACKNOWLEDGMENT );
-
-
             
             // Sanitize and output
-            $output = wp_kses( $output, [
+            echo wp_kses( $output, [
                 'meta' => [
                     'name'    => [],
                     'content' => [],
                 ],
             ]);
-
-            echo esc_html( $output );
         }
     }
 }

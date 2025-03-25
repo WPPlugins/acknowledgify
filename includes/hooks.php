@@ -25,6 +25,8 @@ class Hooks {
         add_action( 'wp_head', [ __CLASS__, 'add_humans_txt_link' ] );
         add_action( 'wp_head', [ __CLASS__, 'add_meta_tags' ] );
         add_action( 'wp_footer', [ __CLASS__, 'footer_output' ] );
+        add_action('admin_post_acknowledgify_export', [ 'Acknowledgify\Admin\Settings', 'acknowledgify_export_settings' ]);
+        add_action('admin_post_acknowledgify_import', [ 'Acknowledgify\Admin\Settings', 'acknowledgify_import_settings' ]);
         add_shortcode( 'acknowledgify_madeby_footer', [ __CLASS__, 'footer_link_shortcode' ] );
     }
 
@@ -48,7 +50,7 @@ class Hooks {
     public static function add_rewrite_rules() {
         if(Helper::get_setting( 'enable_humans_txt', 0 ))
         {
-                Humans_txt::add_write_rules();
+            Humans_txt::add_write_rules();
         }
         remove_filter( 'template_redirect', 'redirect_canonical' ); // Prevent WordPress redirect
         flush_rewrite_rules();

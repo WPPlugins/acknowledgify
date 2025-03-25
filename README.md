@@ -1,5 +1,15 @@
 # Acknowledgify
 
+Contributors: madeneat
+Tags: acknowledgments, meta tags, footer links, humans.txt, credits
+Requires at least: 6.4
+Tested up to: 6.7
+Requires PHP: 8.0 
+Stable tag: 1.1.0
+License: GPLv2 or later
+License URI: https://www.gnu.org/licenses/gpl-2.0.html
+Website: https://acknowledgify.com/
+
 Acknowledgify lets agencies, freelancers, and developers add credits to WordPress sites via humans.txt, meta tags, and footer links.
 
 ## Description
@@ -15,19 +25,13 @@ Give credit where it's due! Acknowledgify is a lightweight and flexible plugin t
 - **Meta Tags for Acknowledgment** – Insert author, designer, developer, and publisher meta tags dynamically into the `<head>` section.  
 - **Customizable Footer Link** – Add a discreet, styled acknowledgment link in the footer with flexible placement options.  
 - **Lightweight & Compatible** – Designed for performance, fully compatible with WordPress 6.0+ and PHP 8.0+.  
-- **Built to be Translated** – Includes translations and supports further multilingual setups.  
+- **Built to be Translated** – Includes translations and supports further multilingual setups.
+- **Export/Import Features** – Simplify plugin setup across multiple websites with seamless export and import functionality.
 
 With Acknowledgify, you can showcase your work in a non-intrusive way while maintaining flexibility over how and where the acknowledgment appears.
 
-**Translations available** for:
-- 🇪🇸 Spanish (es_ES)
-- 🇫🇷 French (fr_FR)
-- 🇩🇪 German (de_DE)
-- 🇧🇷 Portuguese (Brazil) (pt_BR)
-- 🇮🇹 Italian (it_IT)
-- 🇳🇱 Dutch (nl_NL)
-
-The plugin is fully **translation-ready**, allowing further translations using tools like Loco Translate, WPML, or Polylang.
+Translation-Ready & Multilingual Support:
+Acknowledgify is fully **translation-ready** and supports multiple languages via WordPress.org’s translation system. Translations will be automatically downloaded based on your site’s language settings.
 
 ## Installation
 
@@ -49,5 +53,5 @@ Yes! The plugin provides customizable templates for `humans.txt`, meta tags, and
 ### Will it work with my theme?
 Acknowledgify is tested with major themes and page builders like Gutenberg, Elementor, Bricks, and Divi. If your theme has custom footer structures, manual placement options are available.
 
-### Is this plugin translation-ready?
-Yes! The plugin is fully translation-ready and currently supports **Spanish, French, German, Portuguese (Brazil), Italian, and Dutch.** You can easily add more translations using **Loco Translate**, **WPML**, or **Polylang**.
+= Is this plugin translation-ready? =
+Yes! Acknowledgify is fully translation-ready and supports automatic translations via translate.wordpress.org.
