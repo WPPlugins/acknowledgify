@@ -680,7 +680,8 @@ class Settings {
 		header('Expires: 0');
 	
 		// Send JSON response
-		wp_send_json($settings);
+		// Ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+		echo wp_json_encode($settings, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES);
 		exit;
     }
 

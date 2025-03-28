@@ -4,7 +4,7 @@ Tags: acknowledgments, meta tags, footer links, humans.txt, credits
 Requires at least: 6.4
 Tested up to: 6.7
 Requires PHP: 8.0 
-Stable tag: 1.1.0
+Stable tag: 1.1.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 Website: https://acknowledgify.com/
@@ -63,13 +63,20 @@ Acknowledgify provides three flexible options for inserting the footer acknowled
   - These options provide full control, making it easy to integrate the acknowledgment into various layouts.
 
 == Screenshots ==
-1. Plugin settings page - humans.txt options.
+1. Plugin settings page - humans.txt settings for agency.
 2. Plugin settings page - Meta tag options.
 3. Plugin settings page - Footer link auto-insert option.
 4. Plugin settings page - Footer link shortcode option.
 5. Plugin settings page - Footer link PHP snippet option.
+6. Plugin settings page - Footer link General settings Import/Export.
+7. Plugin settings page - humans.txt custom settings.
+8. Plugin settings page - humans.txt freelancer settings.
+
 
 == Changelog ==
+= 1.1.1 =
+* Minor fixes for settings import/export feature
+
 = 1.1.0 =
 * Added Export/Import feature to easily back up and restore plugin settings.
 * Upgraded the plugin interface for a modern and user-friendly experience.
