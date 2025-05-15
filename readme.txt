@@ -4,7 +4,7 @@ Tags: acknowledgments, meta tags, footer links, humans.txt, credits
 Requires at least: 6.4
 Tested up to: 6.7
 Requires PHP: 8.0 
-Stable tag: 1.1.1
+Stable tag: 1.1.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 Website: https://acknowledgify.com/
@@ -74,6 +74,9 @@ Acknowledgify provides three flexible options for inserting the footer acknowled
 
 
 == Changelog ==
+= 1.1.2 =
+* Permalink redirect issue fix
+
 = 1.1.1 =
 * Minor fixes for settings import/export feature
 

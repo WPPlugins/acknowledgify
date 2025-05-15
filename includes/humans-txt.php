@@ -28,7 +28,16 @@ class Humans_txt {
 	 */
 	public static function add_write_rules() {
 		add_rewrite_rule( '^humans\.txt$', 'index.php?acknowledgify_humans_txt=1', 'top' );
-		remove_filter( 'template_redirect', 'redirect_canonical' ); // Prevent WordPress redirect
+		add_action( 'template_redirect', array( __CLASS__, 'handle_humans_txt_redirect' ), 9 );
+	}
+
+	/**
+	 * Handle humans.txt redirect without affecting other permalinks
+	 */
+	public static function handle_humans_txt_redirect() {
+		if ( intval( get_query_var( 'acknowledgify_humans_txt' ) ) === 1 ) {
+			remove_filter( 'template_redirect', 'redirect_canonical' );
+		}
 	}
 
 	/**
