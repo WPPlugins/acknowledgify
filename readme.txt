@@ -4,7 +4,7 @@ Tags: acknowledgments, meta tags, footer links, humans.txt, credits
 Requires at least: 6.4
 Tested up to: 6.7
 Requires PHP: 8.0 
-Stable tag: 1.1.2
+Stable tag: 1.1.3
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 Website: https://acknowledgify.com/
@@ -62,6 +62,11 @@ Acknowledgify provides three flexible options for inserting the footer acknowled
   - **PHP Snippet**: Developers can manually insert the acknowledgment link within theme files using `<?php if (function_exists('acknowledgify_display_madeby_footer')) { echo acknowledgify_display_madeby_footer(); } ?>`.
   - These options provide full control, making it easy to integrate the acknowledgment into various layouts.
 
+= How can I report security bugs? =
+
+You can report security bugs through the Patchstack Vulnerability Disclosure Program. The Patchstack team helps validate, triage and handle any security vulnerabilities. [Report a security vulnerability.]( https://patchstack.com/database/vdp/3a9d793f-7b14-4e36-9139-dcde6f4d267f )
+
+
 == Screenshots ==
 1. Plugin settings page - humans.txt settings for agency.
 2. Plugin settings page - Meta tag options.
@@ -74,6 +79,10 @@ Acknowledgify provides three flexible options for inserting the footer acknowled
 
 
 == Changelog ==
+
+= 1.1.3 =
+* Added VDP disclaimer
+
 = 1.1.2 =
 * Permalink redirect issue fix
 

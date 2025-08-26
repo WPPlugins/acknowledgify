@@ -3,7 +3,7 @@
  * Plugin Name: Acknowledgify
  * Plugin URI: https://acknowledgify.com/
  * Description: Acknowledgify allows agencies, freelancers, and developers to add credits and acknowledgments to their WordPress-built websites using humans.txt, meta tags, and footer links.
- * Version: 1.1.2
+ * Version: 1.1.3
  * Author: Made Neat
  * Author URI: https://madeneat.com
  * License: GPL2+
