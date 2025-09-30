@@ -7,6 +7,10 @@ if ( ! defined( 'ABSPATH' ) ) {
 // Get the site URL
 $site_url = get_site_url();
 
+// General Settings
+define( 'ACKNOWLEDGIFY_IMPORT_ACTION', "acknowledgify_import" );
+define( 'ACKNOWLEDGIFY_EXPORT_ACTION', "acknowledgify_export" );
+
 // Humans.txt header
 define( 'ACKNOWLEDGIFY_HUMANS_TXT_HEADER', "# humans.txt for {$site_url}\n# This file acknowledges the people behind this website\n# More about humans.txt: http://humanstxt.org/\n\n" );
 

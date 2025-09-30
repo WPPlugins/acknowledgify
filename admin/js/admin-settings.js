@@ -159,8 +159,11 @@
         $('#copyPasteButton').on('click', copyToCustomTemplateContent);
 
         $('#acknowledgify_export_button').on('click', function(e) {
-            e.preventDefault();
-            window.location.href = acknowledgify_vars.admin_url + "?action=acknowledgify_export";
+            e.preventDefault();            
+			window.location.href = 
+                acknowledgify_vars.admin_url + 
+                "?action=" + acknowledgify_vars.export_action + 
+                "&acknowledgify_nonce=" + encodeURIComponent(acknowledgify_vars.nonce);
         });
 
         // Handle file selection for import
@@ -195,9 +198,12 @@
     
                     // Send data to server via AJAX
                     $.ajax({
-                        url: acknowledgify_vars.admin_url + "?action=acknowledgify_import",
+                        url: acknowledgify_vars.admin_url + "?action=" + acknowledgify_vars.import_action,
                         type: 'POST',
-                        data: { settings: JSON.stringify(jsonData) },
+						data: { 
+                            settings: JSON.stringify(jsonData),
+                            acknowledgify_nonce: acknowledgify_vars.nonce
+                        },
                         success: function(response) {
                             alert(acknowledgify_vars.MSG_IMPORT_SUCCESS);
                             location.reload();

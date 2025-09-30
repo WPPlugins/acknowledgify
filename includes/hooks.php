@@ -27,6 +27,11 @@ class Hooks {
         add_action( 'wp_footer', [ __CLASS__, 'footer_output' ] );
         add_action('admin_post_acknowledgify_export', [ 'Acknowledgify\Admin\Settings', 'acknowledgify_export_settings' ]);
         add_action('admin_post_acknowledgify_import', [ 'Acknowledgify\Admin\Settings', 'acknowledgify_import_settings' ]);
+		
+		// Defense-in-depth: make sure no public handler exists
+        remove_action('admin_post_nopriv_acknowledgify_import', [' Acknowledgify\Admin\Settings', 'acknowledgify_import_settings' ]);
+        remove_action('admin_post_nopriv_acknowledgify_export', [' Acknowledgify\Admin\Settings', 'acknowledgify_export_settings' ]);
+		
         add_shortcode( 'acknowledgify_madeby_footer', [ __CLASS__, 'footer_link_shortcode' ] );
     }
 

@@ -547,6 +547,9 @@ class Settings {
 		wp_localize_script( 'admin-settings-script', 'acknowledgify_vars', array(
 			// Admin URL
 			'admin_url' => admin_url('admin-post.php'),
+			'nonce'         => wp_create_nonce('acknowledgify_settings_nonce'),
+			'import_action' => ACKNOWLEDGIFY_IMPORT_ACTION,
+			'export_action' => ACKNOWLEDGIFY_EXPORT_ACTION,
 
 			// Add humans.txt header text
 			'HEADER_FIXED' => ACKNOWLEDGIFY_HUMANS_TXT_HEADER,
@@ -657,6 +660,17 @@ class Settings {
 		return $new_input;
 	}
 	public static function acknowledgify_export_settings() {
+		if ( ! current_user_can('manage_options') ) {
+			wp_die(esc_html__('You do not have permission to export settings.', 'acknowledgify'), 403);
+		}
+		if ( $_SERVER['REQUEST_METHOD'] !== 'GET' ) {
+			wp_die(esc_html__('Invalid request method.', 'acknowledgify'), 405);
+		}
+		if ( ! isset($_GET['acknowledgify_nonce']) ||
+			 ! wp_verify_nonce( sanitize_text_field( wp_unslash($_GET['acknowledgify_nonce']) ), 'acknowledgify_settings_nonce') ) {
+			wp_die(esc_html__('Security check failed.', 'acknowledgify'), 403);
+		}		
+		
 		// Prevent output buffering issues
 		if (ob_get_length()) {
 			ob_end_clean();
@@ -686,13 +700,16 @@ class Settings {
     }
 
 	public static function acknowledgify_import_settings() {
-		// Verify nonce before processing (only if the request is from an admin page)
-		if (isset($_POST['acknowledgify_nonce'])) {
-			$nonce = sanitize_text_field(wp_unslash($_POST['acknowledgify_nonce']));
-
-			if (!wp_verify_nonce($nonce, 'acknowledgify_settings_nonce')) {
-				wp_die(esc_html__('Security check failed.', 'acknowledgify'));
-			}
+		if ( ! current_user_can('manage_options') ) {
+			wp_send_json_error(['message' => __('Permission denied.', 'acknowledgify')], 403);
+		}
+		if ( $_SERVER['REQUEST_METHOD'] !== 'POST' ) {
+			wp_send_json_error(['message' => __('Invalid request method.', 'acknowledgify')], 405);
+		}
+		
+		if ( ! isset($_POST['acknowledgify_nonce']) ||
+			! wp_verify_nonce( sanitize_text_field( wp_unslash($_POST['acknowledgify_nonce']) ), 'acknowledgify_settings_nonce') ) {
+			wp_send_json_error(['message' => __('Security check failed.', 'acknowledgify')], 403);
 		}
 		
 		// Check if 'settings' exists and is not empty
