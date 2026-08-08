@@ -36,8 +36,56 @@ class Humans_txt {
 	 */
 	public static function handle_humans_txt_redirect() {
 		if ( intval( get_query_var( 'acknowledgify_humans_txt' ) ) === 1 ) {
-			remove_filter( 'template_redirect', 'redirect_canonical' );
+			remove_action( 'template_redirect', 'redirect_canonical' );
 		}
+	}
+
+	/**
+	 * Translated labels used by the humans.txt output and the admin live preview.
+	 *
+	 * These are resolved at call time rather than at file load, so the text
+	 * domain is available by the time __() runs. Section headers carry no
+	 * newlines; callers add their own whitespace.
+	 *
+	 * @return array Associative array of label keys to translated strings.
+	 */
+	public static function get_labels() {
+		$labels = array(
+			// Section headers.
+			'section_freelancer'      => __( 'Freelancer', 'acknowledgify' ),
+			'section_team'            => __( 'Team', 'acknowledgify' ),
+			'section_project_credits' => __( 'Project Credits', 'acknowledgify' ),
+
+			// Freelancer field labels.
+			'freelancer_name'      => __( 'Freelancer', 'acknowledgify' ),
+			'freelancer_website'   => __( 'Website', 'acknowledgify' ),
+			'freelancer_email'     => __( 'Email', 'acknowledgify' ),
+			'freelancer_location'  => __( 'Location', 'acknowledgify' ),
+			'freelancer_project'   => __( 'Project', 'acknowledgify' ),
+			'freelancer_role'      => __( 'Role', 'acknowledgify' ),
+			'freelancer_thanks_to' => __( 'Thanks To', 'acknowledgify' ),
+
+			// Agency field labels.
+			'agency_name'        => __( 'Agency', 'acknowledgify' ),
+			'agency_website'     => __( 'Website', 'acknowledgify' ),
+			'agency_contact'     => __( 'Contact', 'acknowledgify' ),
+			'agency_location'    => __( 'Location', 'acknowledgify' ),
+			'agency_project'     => __( 'Project', 'acknowledgify' ),
+			'agency_design'      => __( 'Design', 'acknowledgify' ),
+			'agency_development' => __( 'Development', 'acknowledgify' ),
+			'agency_seo'         => __( 'SEO & Performance', 'acknowledgify' ),
+			'agency_hosting'     => __( 'Hosting & Maintenance', 'acknowledgify' ),
+			'agency_thanks'      => __( 'Special Thanks', 'acknowledgify' ),
+		);
+
+		/**
+		 * Filters the labels used in humans.txt output and the admin preview.
+		 *
+		 * Lets a site customise wording without supplying a translation file.
+		 *
+		 * @param array $labels Associative array of label keys to strings.
+		 */
+		return apply_filters( 'acknowledgify_humans_txt_labels', $labels );
 	}
 
 	/**
@@ -52,65 +100,92 @@ class Humans_txt {
 	 * Outputs the humans.txt content based on the selected template.
 	 */
 	public static function output_humans_txt() {
-		//Only available for humans.txt URL and enable_human_txt is true
-        if ( intval( get_query_var( 'acknowledgify_humans_txt' ) ) === 1 ) {
-			$template = sanitize_text_field( Helper::get_setting( 'humans_template', 'freelancer' ) );
-			$output = ACKNOWLEDGIFY_HUMANS_TXT_HEADER;
-			if ( 'freelancer' === $template ) {
-				$freelancerContent = '';
-				$freelancerContent .= Helper::format_setting( ACKNOWLEDGIFY_FREELANCER_NAME, ACKNOWLEDGIFY_LABEL_FREELANCER_NAME );
-				$freelancerContent .= Helper::format_setting( ACKNOWLEDGIFY_FREELANCER_WEBSITE, ACKNOWLEDGIFY_LABEL_FREELANCER_WEBSITE);
-				$freelancerContent .= Helper::format_setting( ACKNOWLEDGIFY_FREELANCER_EMAIL, ACKNOWLEDGIFY_LABEL_FREELANCER_EMAIL);
-				$freelancerContent .= Helper::format_setting( ACKNOWLEDGIFY_FREELANCER_LOCATION, ACKNOWLEDGIFY_LABEL_FREELANCER_LOCATION );
-				if($freelancerContent != '')
-				{
-					$output .= ACKNOWLEDGIFY_SECTION_FREELANCER;
-					$output .= $freelancerContent;
-				}
-		
-				$projectCreditsContent = '';
-				$projectCreditsContent .= Helper::format_setting( ACKNOWLEDGIFY_FREELANCER_PROJECT, ACKNOWLEDGIFY_LABEL_FREELANCER_PROJECT );
-				$projectCreditsContent .= Helper::format_setting( ACKNOWLEDGIFY_FREELANCER_ROLE, ACKNOWLEDGIFY_LABEL_FREELANCER_ROLE );
-				$projectCreditsContent .= Helper::format_setting( ACKNOWLEDGIFY_FREELANCER_THANKS_TO, ACKNOWLEDGIFY_LABEL_FREELANCER_THANKS_TO );
-				if($projectCreditsContent != '')
-				{
+		if ( 1 !== intval( get_query_var( 'acknowledgify_humans_txt' ) ) ) {
+			return;
+		}
 
-					$output .= "\n" . ACKNOWLEDGIFY_SECTION_PROJECT_CREDITS;
-					$output .= $projectCreditsContent;
-				}
-		
-			} elseif ( 'agency' === $template ) {
-				$agencyContent = '';
-				$agencyContent .= Helper::format_setting( ACKNOWLEDGIFY_AGENCY_NAME, ACKNOWLEDGIFY_LABEL_AGENCY_NAME );
-				$agencyContent .= Helper::format_setting( ACKNOWLEDGIFY_AGENCY_WEBSITE, ACKNOWLEDGIFY_LABEL_AGENCY_WEBSITE);
-				$agencyContent .= Helper::format_setting( ACKNOWLEDGIFY_AGENCY_CONTACT, ACKNOWLEDGIFY_LABEL_AGENCY_CONTACT);
-				$agencyContent .= Helper::format_setting( ACKNOWLEDGIFY_AGENCY_LOCATION, ACKNOWLEDGIFY_LABEL_AGENCY_LOCATION );
-				if($agencyContent != '')
-				{
-					$output .= ACKNOWLEDGIFY_SECTION_TEAM;
-					$output .= $agencyContent;
-				}
-		
-				$projectCreditsContent = '';
-				$projectCreditsContent .= Helper::format_setting( ACKNOWLEDGIFY_AGENCY_PROJECT, ACKNOWLEDGIFY_LABEL_AGENCY_PROJECT );
-				$projectCreditsContent .= Helper::format_setting( ACKNOWLEDGIFY_AGENCY_DESIGN, ACKNOWLEDGIFY_LABEL_AGENCY_DESIGN );
-				$projectCreditsContent .= Helper::format_setting( ACKNOWLEDGIFY_AGENCY_DEVELOPMENT, ACKNOWLEDGIFY_LABEL_AGENCY_DEVELOPMENT );
-				$projectCreditsContent .= Helper::format_setting( ACKNOWLEDGIFY_AGENCY_SEO, ACKNOWLEDGIFY_LABEL_AGENCY_SEO );
-				$projectCreditsContent .= Helper::format_setting( ACKNOWLEDGIFY_AGENCY_HOSTING, ACKNOWLEDGIFY_LABEL_AGENCY_HOSTING );
-				$projectCreditsContent .= Helper::format_setting( ACKNOWLEDGIFY_AGENCY_THANKS, ACKNOWLEDGIFY_LABEL_AGENCY_THANKS );
-				if($projectCreditsContent != '')
-				{
-					$output .= "\n" . ACKNOWLEDGIFY_SECTION_PROJECT_CREDITS;
-					$output .= $projectCreditsContent;
-				}
-			} elseif ( 'custom' === $template ) {
-				$output .= esc_html( Helper::get_setting( 'humans_custom_content', '' ) );
+		if ( ! Helper::get_setting( 'enable_humans_txt', 0 ) ) {
+			global $wp_query;
+
+			if ( $wp_query instanceof \WP_Query ) {
+				$wp_query->set_404();
 			}
 
-			header( 'Content-Type: text/plain; charset=utf-8' );
-			echo esc_html($output);
-			exit;
+			status_header( 404 );
+			nocache_headers();
+			return;
 		}
+
+		$labels   = self::get_labels();
+		$template = sanitize_text_field( Helper::get_setting( 'humans_template', 'freelancer' ) );
+		$output = ACKNOWLEDGIFY_HUMANS_TXT_HEADER;
+		if ( 'freelancer' === $template ) {
+			$freelancerContent = '';
+			$freelancerContent .= Helper::format_setting( ACKNOWLEDGIFY_FREELANCER_NAME, $labels['freelancer_name'] );
+			$freelancerContent .= Helper::format_setting( ACKNOWLEDGIFY_FREELANCER_WEBSITE, $labels['freelancer_website'] );
+			$freelancerContent .= Helper::format_setting( ACKNOWLEDGIFY_FREELANCER_EMAIL, $labels['freelancer_email'] );
+			$freelancerContent .= Helper::format_setting( ACKNOWLEDGIFY_FREELANCER_LOCATION, $labels['freelancer_location'] );
+			if($freelancerContent != '')
+			{
+				$output .= $labels['section_freelancer'] . "\n";
+				$output .= $freelancerContent;
+			}
+	
+			$projectCreditsContent = '';
+			$projectCreditsContent .= Helper::format_setting( ACKNOWLEDGIFY_FREELANCER_PROJECT, $labels['freelancer_project'] );
+			$projectCreditsContent .= Helper::format_setting( ACKNOWLEDGIFY_FREELANCER_ROLE, $labels['freelancer_role'] );
+			$projectCreditsContent .= Helper::format_setting( ACKNOWLEDGIFY_FREELANCER_THANKS_TO, $labels['freelancer_thanks_to'] );
+			if($projectCreditsContent != '')
+			{
+
+				$output .= "\n\n" . $labels['section_project_credits'] . "\n";
+				$output .= $projectCreditsContent;
+			}
+	
+		} elseif ( 'agency' === $template ) {
+			$agencyContent = '';
+			$agencyContent .= Helper::format_setting( ACKNOWLEDGIFY_AGENCY_NAME, $labels['agency_name'] );
+			$agencyContent .= Helper::format_setting( ACKNOWLEDGIFY_AGENCY_WEBSITE, $labels['agency_website'] );
+			$agencyContent .= Helper::format_setting( ACKNOWLEDGIFY_AGENCY_CONTACT, $labels['agency_contact'] );
+			$agencyContent .= Helper::format_setting( ACKNOWLEDGIFY_AGENCY_LOCATION, $labels['agency_location'] );
+			if($agencyContent != '')
+			{
+				$output .= $labels['section_team'] . "\n";
+				$output .= $agencyContent;
+			}
+	
+			$projectCreditsContent = '';
+			$projectCreditsContent .= Helper::format_setting( ACKNOWLEDGIFY_AGENCY_PROJECT, $labels['agency_project'] );
+			$projectCreditsContent .= Helper::format_setting( ACKNOWLEDGIFY_AGENCY_DESIGN, $labels['agency_design'] );
+			$projectCreditsContent .= Helper::format_setting( ACKNOWLEDGIFY_AGENCY_DEVELOPMENT, $labels['agency_development'] );
+			$projectCreditsContent .= Helper::format_setting( ACKNOWLEDGIFY_AGENCY_SEO, $labels['agency_seo'] );
+			$projectCreditsContent .= Helper::format_setting( ACKNOWLEDGIFY_AGENCY_HOSTING, $labels['agency_hosting'] );
+			$projectCreditsContent .= Helper::format_setting( ACKNOWLEDGIFY_AGENCY_THANKS, $labels['agency_thanks'] );
+			if($projectCreditsContent != '')
+			{
+				$output .= "\n\n" . $labels['section_project_credits'] . "\n";
+				$output .= $projectCreditsContent;
+			}
+		} elseif ( 'custom' === $template ) {
+			// Plain-text response: preserve the author's line breaks verbatim
+			// rather than HTML-escaping them. Content is sanitised on input.
+			$output .= Helper::plain_text( Helper::get_setting( 'humans_custom_content', '' ), true );
+		}
+
+		status_header( 200 );
+		nocache_headers();
+		send_nosniff_header();
+		header( 'Content-Type: text/plain; charset=utf-8' );
+
+		// This response is text/plain, not HTML. Escaping here would send
+		// entities to the reader verbatim -- "Smith &amp; Jones" instead of
+		// "Smith & Jones". The safeguards for this context are the
+		// Content-Type header above, nosniff, and the control-character and
+		// line-ending normalisation applied by Helper::plain_text() on the way
+		// in. Values are sanitised when saved.
+		// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+		echo $output;
+		exit;
 	}
 
 	/**

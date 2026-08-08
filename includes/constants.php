@@ -14,19 +14,9 @@ define( 'ACKNOWLEDGIFY_EXPORT_ACTION', "acknowledgify_export" );
 // Humans.txt header
 define( 'ACKNOWLEDGIFY_HUMANS_TXT_HEADER', "# humans.txt for {$site_url}\n# This file acknowledges the people behind this website\n# More about humans.txt: http://humanstxt.org/\n\n" );
 
-// Section Headers
-define( 'ACKNOWLEDGIFY_SECTION_FREELANCER', "Freelancer\n" );
-define( 'ACKNOWLEDGIFY_SECTION_TEAM', "Team\n" );
-define( 'ACKNOWLEDGIFY_SECTION_PROJECT_CREDITS', "\nProject Credits\n" );
-
-// Freelancer Labels
-define( 'ACKNOWLEDGIFY_LABEL_FREELANCER_NAME', 'Freelancer' );
-define( 'ACKNOWLEDGIFY_LABEL_FREELANCER_WEBSITE', 'Website' );
-define( 'ACKNOWLEDGIFY_LABEL_FREELANCER_EMAIL', 'Email' );
-define( 'ACKNOWLEDGIFY_LABEL_FREELANCER_LOCATION', 'Location' );
-define( 'ACKNOWLEDGIFY_LABEL_FREELANCER_PROJECT', 'Project' );
-define( 'ACKNOWLEDGIFY_LABEL_FREELANCER_ROLE', 'Role' );
-define( 'ACKNOWLEDGIFY_LABEL_FREELANCER_THANKS_TO', 'Thanks To' );
+// Section headers and field labels are translatable and therefore cannot live
+// here: constants are evaluated at file load, before the text domain is
+// available. See Humans_txt::get_labels().
 
 // Define constants for Freelancer setting keys
 define( 'ACKNOWLEDGIFY_FREELANCER_NAME', 'freelancer_name' );
@@ -37,18 +27,6 @@ define( 'ACKNOWLEDGIFY_FREELANCER_PROJECT', 'freelancer_project' );
 define( 'ACKNOWLEDGIFY_FREELANCER_ROLE', 'freelancer_role' );
 define( 'ACKNOWLEDGIFY_FREELANCER_THANKS_TO', 'freelancer_thanks_to' );
 
-
-// Agency Labels
-define( 'ACKNOWLEDGIFY_LABEL_AGENCY_NAME', 'Agency' );
-define( 'ACKNOWLEDGIFY_LABEL_AGENCY_WEBSITE', 'Website' );
-define( 'ACKNOWLEDGIFY_LABEL_AGENCY_CONTACT', 'Contact' );
-define( 'ACKNOWLEDGIFY_LABEL_AGENCY_LOCATION', 'Location' );
-define( 'ACKNOWLEDGIFY_LABEL_AGENCY_PROJECT', 'Project' );
-define( 'ACKNOWLEDGIFY_LABEL_AGENCY_DESIGN', 'Design' );
-define( 'ACKNOWLEDGIFY_LABEL_AGENCY_DEVELOPMENT', 'Development' );
-define( 'ACKNOWLEDGIFY_LABEL_AGENCY_SEO', 'SEO & Performance' );
-define( 'ACKNOWLEDGIFY_LABEL_AGENCY_HOSTING', 'Hosting & Maintenance' );
-define( 'ACKNOWLEDGIFY_LABEL_AGENCY_THANKS', 'Special Thanks' );
 
 // Define constants for Agency setting keys
 define( 'ACKNOWLEDGIFY_AGENCY_NAME', 'agency_name' );
@@ -84,9 +62,5 @@ define( 'ACKNOWLEDGIFY_META_LABEL_MANAGE', 'managed-by' );
 define( 'ACKNOWLEDGIFY_META_LABEL_POWER', 'powered-by' );
 define( 'ACKNOWLEDGIFY_META_LABEL_ACKNOWLEDGMENT', 'acknowledgment' );
 
-// Define Alert Message
-define( 'ACKNOWLEDGIFY_MSG_SELECT_FILE', 'Please select a JSON file to import.' );
-define( 'ACKNOWLEDGIFY_MSG_UPLOAD_VALID_JSON', 'Please upload a valid JSON file.' );
-define( 'ACKNOWLEDGIFY_MSG_IMPORT_SUCCESS', 'Import successful!' );
-define( 'ACKNOWLEDGIFY_MSG_IMPORT_FAILED', 'Import failed. Check the console for details.' );
-define( 'ACKNOWLEDGIFY_MSG_INVALID_JSON', 'Invalid JSON file. Please check the file format.' );
+// Alert messages formerly defined here were unused: the translated strings are
+// built inline in Settings::enqueue_admin_scripts() and passed to JavaScript.

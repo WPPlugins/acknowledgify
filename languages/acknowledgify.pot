@@ -1,463 +1,658 @@
-#, fuzzy
+# Copyright (C) 2026 Made Neat
+# This file is distributed under the GPL2+.
 msgid ""
 msgstr ""
-"Project-Id-Version: Acknowledgify\n"
-"Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2025-03-20 05:37+0000\n"
-"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Project-Id-Version: Acknowledgify 1.1.4\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/acknowledgify\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
-"Language-Team: \n"
-"Language: \n"
-"Plural-Forms: nplurals=INTEGER; plural=EXPRESSION;\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"X-Generator: Loco https://localise.biz/\n"
-"X-Loco-Version: 2.7.1; wp-6.7.2\n"
-"X-Domain: acknowledgify"
+"POT-Creation-Date: 2026-08-07T19:08:15+00:00\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"X-Generator: WP-CLI 2.12.0\n"
+"X-Domain: acknowledgify\n"
 
-#. Name of the plugin
+#. Plugin Name of the plugin
+#: acknowledgify.php
 #: admin/admin-menu.php:17
 msgid "Acknowledgify"
 msgstr ""
 
-#. Description of the plugin
-msgid ""
-"Acknowledgify allows agencies, freelancers, and developers to add credits "
-"and acknowledgments to their WordPress-built websites using humans.txt, meta "
-"tags, and footer links."
-msgstr ""
-
-#: admin/admin-menu.php:16 admin/admin-settings.php:33
-msgid "Acknowledgify Settings"
-msgstr ""
-
-#: admin/admin-settings.php:370
-msgid "Acknowledgment"
-msgstr ""
-
-#: admin/admin-settings.php:270
-msgid "Acknowledgments & Special Thanks"
-msgstr ""
-
-#: admin/admin-settings.php:168
-msgid "Agency"
-msgstr ""
-
-#: admin/admin-settings.php:88 admin/admin-settings.php:161
-msgid "Agency Template"
-msgstr ""
-
-#: admin/admin-settings.php:323
-msgid "Author Name"
-msgstr ""
-
-#: admin/admin-settings.php:262
-msgid "Backend Stack"
-msgstr ""
-
-#: admin/admin-settings.php:290
-msgid "Backend: [PHP, Node.js, Python, Ruby]"
-msgstr ""
-
-#: admin/admin-settings.php:485
-msgid "Choose a color"
-msgstr ""
-
-#: admin/admin-settings.php:94
-msgid "Click here to view the humans.txt file"
-msgstr ""
-
-#: admin/admin-settings.php:260
-msgid "CMS or Framework"
-msgstr ""
-
-#: admin/admin-settings.php:288
-msgid "CMS: [WordPress, Laravel, etc.]"
-msgstr ""
-
-#: admin/admin-settings.php:257
-msgid "Completion Date"
-msgstr ""
-
-#: admin/admin-settings.php:180
-msgid "Contact"
-msgstr ""
-
-#: admin/admin-settings.php:251
-msgid "Contact Info"
-msgstr ""
-
-#: admin/admin-settings.php:283
-msgid "Contact Info: [Your Contact Email]"
-msgstr ""
-
-#: admin/admin-settings.php:298
-msgid "Copy & Paste"
-msgstr ""
-
-#: admin/admin-settings.php:279
-msgid "Copy and paste this into the text field."
-msgstr ""
-
-#: admin/admin-settings.php:267
-msgid "Copyright Holder"
-msgstr ""
-
-#: admin/admin-settings.php:341
-msgid "Copyright Name"
-msgstr ""
-
-#: admin/admin-settings.php:293
-msgid "Copyright: [Year] [Your Name / Client Name]"
-msgstr ""
-
-#: admin/admin-settings.php:426
-msgid "Custom CSS Class"
-msgstr ""
-
-#: admin/admin-settings.php:89 admin/admin-settings.php:241
-msgid "Custom Template"
-msgstr ""
-
-#: admin/admin-settings.php:302
-msgid "Custom Template Content"
-msgstr ""
-
-#: admin/admin-settings.php:287
-msgid "Date: [YYYY-MM-DD]"
-msgstr ""
-
-#: admin/admin-settings.php:201
-msgid "Design"
-msgstr ""
-
-#: admin/admin-settings.php:329
-msgid "Designer Name"
-msgstr ""
-
-#: admin/admin-settings.php:335
-msgid "Developer Name"
-msgstr ""
-
-#: admin/admin-settings.php:207
-msgid "Development"
-msgstr ""
-
-#: admin/admin-settings.php:383
-msgid "Display Text"
-msgstr ""
-
-#: admin/admin-settings.php:117
-msgid "Email"
-msgstr ""
-
-#: admin/admin-settings.php:71
-msgid "Enable Footer Link"
-msgstr ""
-
-#: admin/admin-settings.php:59
-msgid "Enable humans.txt"
-msgstr ""
-
-#: admin/admin-settings.php:65
-msgid "Enable Meta Tags"
-msgstr ""
-
-#: admin/admin-settings.php:99 admin/admin-settings.php:162
-msgid ""
-"Fill in the fields below to generate your humans.txt file. Only the fields "
-"you complete will be included in the final file—anything left blank will not "
-"be shown."
-msgstr ""
-
-#: admin/admin-settings.php:320
-msgid ""
-"Fill in the fields below to generate your meta tags. Only the fields you "
-"complete will be included—anything left blank will not be shown."
-msgstr ""
-
-#: admin/admin-settings.php:411
-msgid "Font Size"
-msgstr ""
-
-#: admin/admin-settings.php:39
-msgid "Footer Link"
-msgstr ""
-
-#: admin/admin-settings.php:380
-msgid "Footer Link Settings"
-msgstr ""
-
-#: admin/admin-settings.php:272
-msgid "Frameworks & Tools"
-msgstr ""
-
-#: admin/admin-settings.php:102 admin/admin-settings.php:105
-msgid "Freelancer"
-msgstr ""
-
-#: admin/admin-settings.php:87 admin/admin-settings.php:98
-msgid "Freelancer Template"
-msgstr ""
-
-#: admin/admin-settings.php:261
-msgid "Frontend Stack"
-msgstr ""
-
-#: admin/admin-settings.php:289
-msgid "Frontend: [HTML, CSS, JavaScript, Tailwind, React, etc.]"
-msgstr ""
-
-#: admin/admin-settings.php:36
-msgid "General"
-msgstr ""
-
-#: admin/admin-settings.php:55
-msgid "General Settings"
-msgstr ""
-
-#: admin/admin-settings.php:219
-msgid "Hosting & Maintenance"
-msgstr ""
-
-#: admin/admin-settings.php:263
-msgid "Hosting Provider"
-msgstr ""
-
-#: admin/admin-settings.php:291
-msgid "Hosting: [Provider Name]"
-msgstr ""
-
-#. URI of the plugin
+#. Plugin URI of the plugin
+#: acknowledgify.php
 msgid "https://acknowledgify.com/"
 msgstr ""
 
-#. Author URI of the plugin
-msgid "https://madeneat.com"
-msgstr ""
-
-#: admin/admin-settings.php:37
-msgid "humans.txt"
-msgstr ""
-
-#: admin/admin-settings.php:81
-msgid "humans.txt Template Settings"
-msgstr ""
-
-#: admin/admin-settings.php:248
-msgid "Individual or Company Name"
-msgstr ""
-
-#: admin/admin-settings.php:486
-msgid "Invalid color selected. Please try again or refresh the page."
-msgstr ""
-
-#: admin/admin-settings.php:274
-msgid "Last Updated"
-msgstr ""
-
-#: admin/admin-settings.php:297
-msgid "Last Updated: [YYYY-MM-DD]"
-msgstr ""
-
-#: admin/admin-settings.php:268
-msgid "License Type"
-msgstr ""
-
-#: admin/admin-settings.php:294
-msgid "License: [All Rights Reserved / MIT / GPL]"
-msgstr ""
-
-#: admin/admin-settings.php:266
-msgid "Licensing & Copyright"
-msgstr ""
-
-#: admin/admin-settings.php:389
-msgid "Link URL"
-msgstr ""
-
-#: admin/admin-settings.php:123 admin/admin-settings.php:186
-msgid "Location"
-msgstr ""
-
-#: admin/admin-settings.php:252
-msgid "Location (Optional)"
-msgstr ""
-
-#: admin/admin-settings.php:284
-msgid "Location: [City, Country]"
+#. Description of the plugin
+#: acknowledgify.php
+msgid "Acknowledgify allows agencies, freelancers, and developers to add credits and acknowledgments to their WordPress-built websites using humans.txt, meta tags, and footer links."
 msgstr ""
 
 #. Author of the plugin
+#: acknowledgify.php
 msgid "Made Neat"
 msgstr ""
 
-#: admin/admin-settings.php:359
-msgid "Managed By"
-msgstr ""
-
-#: admin/admin-settings.php:38
-msgid "Meta Tags"
-msgstr ""
-
-#: admin/admin-settings.php:319
-msgid "Meta Tags Settings"
-msgstr ""
-
-#: admin/admin-settings.php:280
-msgid "Name: [Your Name or Agency Name]"
-msgstr ""
-
-#: admin/admin-settings.php:347
-msgid "Owner Name"
-msgstr ""
-
-#: admin/admin-settings.php:271
-msgid "People or Teams"
-msgstr ""
-
-#: admin/admin-settings.php:440
-msgid "PHP Snippet instructions"
-msgstr ""
-
-#: admin/admin-settings.php:395
-msgid "Placement Options"
-msgstr ""
-
-#: admin/admin-settings.php:56
-msgid "Please select which option you would like to activate for this website."
-msgstr ""
-
-#: admin/admin-settings.php:365
-msgid "Powered By"
-msgstr ""
-
-#: admin/admin-settings.php:296
-msgid "Powered By: [React, Tailwind, Laravel, Figma]"
-msgstr ""
-
-#: admin/admin-settings.php:150 admin/admin-settings.php:231
-#: admin/admin-settings.php:308
-msgid "Preview"
-msgstr ""
-
-#: admin/admin-settings.php:132 admin/admin-settings.php:195
-msgid "Project"
-msgstr ""
-
-#: admin/admin-settings.php:129 admin/admin-settings.php:192
-msgid "Project Credits"
-msgstr ""
-
-#: admin/admin-settings.php:254
-msgid "Project Information"
-msgstr ""
-
-#: admin/admin-settings.php:255
-msgid "Project Name"
-msgstr ""
-
-#: admin/admin-settings.php:256
-msgid "Project Type"
-msgstr ""
-
-#: admin/admin-settings.php:285
-msgid "Project: [Client or Website Name]"
-msgstr ""
-
-#: admin/admin-settings.php:353
-msgid "Publisher Name"
-msgstr ""
-
-#: admin/admin-settings.php:244
-msgid "Recommended Choices"
-msgstr ""
-
-#: admin/admin-settings.php:138
-msgid "Role"
-msgstr ""
-
-#: admin/admin-settings.php:249
-msgid "Role/Contribution"
-msgstr ""
-
-#: admin/admin-settings.php:281
-msgid "Role: [Web Developer, Designer, SEO Expert]"
-msgstr ""
-
-#: admin/admin-settings.php:264
-msgid "Security & Performance Tools"
-msgstr ""
-
-#: admin/admin-settings.php:292
-msgid "Security & Performance: [SSL, CDN, Caching, etc]"
-msgstr ""
-
-#: admin/admin-settings.php:541
-msgid "Security check failed."
-msgstr ""
-
-#: admin/admin-settings.php:84
-msgid "Select Template"
-msgstr ""
-
-#: admin/admin-settings.php:213
-msgid "SEO & Performance"
+#. Author URI of the plugin
+#: acknowledgify.php
+msgid "https://madeneat.com"
 msgstr ""
 
 #: acknowledgify.php:30
 msgid "Settings"
 msgstr ""
 
-#: admin/admin-settings.php:433
-msgid "Shortcode instructions"
+#: admin/admin-menu.php:16
+#: admin/admin-settings.php:34
+msgid "Acknowledgify Settings"
 msgstr ""
 
-#: admin/admin-settings.php:225
-msgid "Special Thanks"
+#: admin/admin-settings.php:37
+msgid "General"
 msgstr ""
 
-#: admin/admin-settings.php:165
-msgid "Team"
+#: admin/admin-settings.php:38
+msgid "humans.txt"
 msgstr ""
 
-#: admin/admin-settings.php:247
-msgid "Team & Credits"
+#: admin/admin-settings.php:39
+msgid "Meta Tags"
 msgstr ""
 
-#: admin/admin-settings.php:259
-msgid "Technologies Used"
+#: admin/admin-settings.php:40
+msgid "Footer Link"
 msgstr ""
 
-#: admin/admin-settings.php:405
-msgid "Text Colour"
+#: admin/admin-settings.php:56
+msgid "General Settings"
 msgstr ""
 
+#: admin/admin-settings.php:57
+msgid "Please select which option you would like to activate for this website."
+msgstr ""
+
+#: admin/admin-settings.php:60
+msgid "Enable humans.txt"
+msgstr ""
+
+#: admin/admin-settings.php:67
+msgid "Enable Meta Tags"
+msgstr ""
+
+#: admin/admin-settings.php:74
+msgid "Enable Footer Link"
+msgstr ""
+
+#: admin/admin-settings.php:82
+msgid "Export/Import Settings"
+msgstr ""
+
+#: admin/admin-settings.php:83
+msgid "Use this feature to export your current plugin settings and import them to another website, ensuring a consistent configuration."
+msgstr ""
+
+#: admin/admin-settings.php:86
+#: admin/admin-settings.php:90
+msgid "Export Settings"
+msgstr ""
+
+#: admin/admin-settings.php:87
+msgid "Click the button below to download your current settings."
+msgstr ""
+
+#: admin/admin-settings.php:94
+#: admin/admin-settings.php:103
+msgid "Import Settings"
+msgstr ""
+
+#: admin/admin-settings.php:109
+msgid "humans.txt Template Settings"
+msgstr ""
+
+#: admin/admin-settings.php:113
+msgid "Select Template"
+msgstr ""
+
+#: admin/admin-settings.php:118
 #: admin/admin-settings.php:144
-msgid "Thanks To"
+msgid "Freelancer Template"
 msgstr ""
 
-#: admin/admin-settings.php:295
-msgid "Thanks To: [Colleagues, Mentors, Open Source Community]"
+#: admin/admin-settings.php:119
+#: admin/admin-settings.php:207
+msgid "Agency Template"
 msgstr ""
 
-#: admin/admin-settings.php:286
-msgid "Type: [E-commerce, Portfolio, Corporate Site]"
+#: admin/admin-settings.php:120
+#: admin/admin-settings.php:287
+msgid "Custom Template"
 msgstr ""
 
-#: admin/admin-settings.php:275
-msgid "Update Date"
+#: admin/admin-settings.php:138
+msgid "Click here to view the humans.txt file"
 msgstr ""
 
-#: admin/admin-settings.php:111 admin/admin-settings.php:174
+#: admin/admin-settings.php:145
+#: admin/admin-settings.php:208
+msgid "Fill in the fields below to generate your humans.txt file. Only the fields you complete will be included in the final file—anything left blank will not be shown."
+msgstr ""
+
+#: admin/admin-settings.php:148
+#: admin/admin-settings.php:151
+#: includes/humans-txt.php:55
+#: includes/humans-txt.php:60
+msgid "Freelancer"
+msgstr ""
+
+#: admin/admin-settings.php:157
+#: admin/admin-settings.php:220
+#: includes/humans-txt.php:61
+#: includes/humans-txt.php:70
 msgid "Website"
 msgstr ""
 
-#: admin/admin-settings.php:250
+#: admin/admin-settings.php:163
+#: includes/humans-txt.php:62
+msgid "Email"
+msgstr ""
+
+#: admin/admin-settings.php:169
+#: admin/admin-settings.php:232
+#: includes/humans-txt.php:63
+#: includes/humans-txt.php:72
+msgid "Location"
+msgstr ""
+
+#: admin/admin-settings.php:175
+#: admin/admin-settings.php:238
+#: includes/humans-txt.php:57
+msgid "Project Credits"
+msgstr ""
+
+#: admin/admin-settings.php:178
+#: admin/admin-settings.php:241
+#: includes/humans-txt.php:64
+#: includes/humans-txt.php:73
+msgid "Project"
+msgstr ""
+
+#: admin/admin-settings.php:184
+#: includes/humans-txt.php:65
+msgid "Role"
+msgstr ""
+
+#: admin/admin-settings.php:190
+#: includes/humans-txt.php:66
+msgid "Thanks To"
+msgstr ""
+
+#: admin/admin-settings.php:196
+#: admin/admin-settings.php:277
+#: admin/admin-settings.php:357
+msgid "Preview"
+msgstr ""
+
+#: admin/admin-settings.php:211
+#: includes/humans-txt.php:56
+msgid "Team"
+msgstr ""
+
+#: admin/admin-settings.php:214
+#: includes/humans-txt.php:69
+msgid "Agency"
+msgstr ""
+
+#: admin/admin-settings.php:226
+#: includes/humans-txt.php:71
+msgid "Contact"
+msgstr ""
+
+#: admin/admin-settings.php:247
+#: includes/humans-txt.php:74
+msgid "Design"
+msgstr ""
+
+#: admin/admin-settings.php:253
+#: includes/humans-txt.php:75
+msgid "Development"
+msgstr ""
+
+#: admin/admin-settings.php:259
+#: includes/humans-txt.php:76
+msgid "SEO & Performance"
+msgstr ""
+
+#: admin/admin-settings.php:265
+#: includes/humans-txt.php:77
+msgid "Hosting & Maintenance"
+msgstr ""
+
+#: admin/admin-settings.php:271
+#: includes/humans-txt.php:78
+msgid "Special Thanks"
+msgstr ""
+
+#: admin/admin-settings.php:290
+msgid "Recommended Choices"
+msgstr ""
+
+#: admin/admin-settings.php:294
+msgid "Team & Credits"
+msgstr ""
+
+#: admin/admin-settings.php:295
+msgid "Individual or Company Name"
+msgstr ""
+
+#: admin/admin-settings.php:296
+msgid "Role/Contribution"
+msgstr ""
+
+#: admin/admin-settings.php:297
 msgid "Website/Portfolio"
 msgstr ""
 
-#: admin/admin-settings.php:282
+#: admin/admin-settings.php:298
+msgid "Contact Info"
+msgstr ""
+
+#: admin/admin-settings.php:299
+msgid "Location (Optional)"
+msgstr ""
+
+#: admin/admin-settings.php:301
+msgid "Project Information"
+msgstr ""
+
+#: admin/admin-settings.php:302
+msgid "Project Name"
+msgstr ""
+
+#: admin/admin-settings.php:303
+msgid "Project Type"
+msgstr ""
+
+#: admin/admin-settings.php:304
+msgid "Completion Date"
+msgstr ""
+
+#: admin/admin-settings.php:306
+msgid "Technologies Used"
+msgstr ""
+
+#: admin/admin-settings.php:307
+msgid "CMS or Framework"
+msgstr ""
+
+#: admin/admin-settings.php:308
+msgid "Frontend Stack"
+msgstr ""
+
+#: admin/admin-settings.php:309
+msgid "Backend Stack"
+msgstr ""
+
+#: admin/admin-settings.php:310
+msgid "Hosting Provider"
+msgstr ""
+
+#: admin/admin-settings.php:311
+msgid "Security & Performance Tools"
+msgstr ""
+
+#: admin/admin-settings.php:313
+msgid "Licensing & Copyright"
+msgstr ""
+
+#: admin/admin-settings.php:314
+msgid "Copyright Holder"
+msgstr ""
+
+#: admin/admin-settings.php:315
+msgid "License Type"
+msgstr ""
+
+#: admin/admin-settings.php:317
+msgid "Acknowledgments & Special Thanks"
+msgstr ""
+
+#: admin/admin-settings.php:318
+msgid "People or Teams"
+msgstr ""
+
+#: admin/admin-settings.php:319
+msgid "Frameworks & Tools"
+msgstr ""
+
+#: admin/admin-settings.php:321
+msgid "Last Updated"
+msgstr ""
+
+#: admin/admin-settings.php:322
+msgid "Update Date"
+msgstr ""
+
+#: admin/admin-settings.php:327
+msgid "Copy and paste this into the text field."
+msgstr ""
+
+#: admin/admin-settings.php:328
+msgid "Name: [Your Name or Agency Name]"
+msgstr ""
+
+#: admin/admin-settings.php:329
+msgid "Role: [Web Developer, Designer, SEO Expert]"
+msgstr ""
+
+#: admin/admin-settings.php:330
 msgid "Website: [Your URL]"
+msgstr ""
+
+#: admin/admin-settings.php:331
+msgid "Contact Info: [Your Contact Email]"
+msgstr ""
+
+#: admin/admin-settings.php:332
+msgid "Location: [City, Country]"
+msgstr ""
+
+#: admin/admin-settings.php:333
+msgid "Project: [Client or Website Name]"
+msgstr ""
+
+#: admin/admin-settings.php:334
+msgid "Type: [E-commerce, Portfolio, Corporate Site]"
+msgstr ""
+
+#: admin/admin-settings.php:335
+msgid "Date: [YYYY-MM-DD]"
+msgstr ""
+
+#: admin/admin-settings.php:336
+msgid "CMS: [WordPress, Laravel, etc.]"
+msgstr ""
+
+#: admin/admin-settings.php:337
+msgid "Frontend: [HTML, CSS, JavaScript, Tailwind, React, etc.]"
+msgstr ""
+
+#: admin/admin-settings.php:338
+msgid "Backend: [PHP, Node.js, Python, Ruby]"
+msgstr ""
+
+#: admin/admin-settings.php:339
+msgid "Hosting: [Provider Name]"
+msgstr ""
+
+#: admin/admin-settings.php:340
+msgid "Security & Performance: [SSL, CDN, Caching, etc]"
+msgstr ""
+
+#: admin/admin-settings.php:341
+msgid "Copyright: [Year] [Your Name / Client Name]"
+msgstr ""
+
+#: admin/admin-settings.php:342
+msgid "License: [All Rights Reserved / MIT / GPL]"
+msgstr ""
+
+#: admin/admin-settings.php:343
+msgid "Thanks To: [Colleagues, Mentors, Open Source Community]"
+msgstr ""
+
+#: admin/admin-settings.php:344
+msgid "Powered By: [React, Tailwind, Laravel, Figma]"
+msgstr ""
+
+#: admin/admin-settings.php:345
+msgid "Last Updated: [YYYY-MM-DD]"
+msgstr ""
+
+#: admin/admin-settings.php:347
+msgid "Copy & Paste"
+msgstr ""
+
+#: admin/admin-settings.php:351
+msgid "Custom Template Content"
+msgstr ""
+
+#: admin/admin-settings.php:368
+msgid "Meta Tags Settings"
+msgstr ""
+
+#: admin/admin-settings.php:369
+msgid "Fill in the fields below to generate your meta tags. Only the fields you complete will be included—anything left blank will not be shown."
+msgstr ""
+
+#: admin/admin-settings.php:372
+msgid "Author Name"
+msgstr ""
+
+#: admin/admin-settings.php:378
+msgid "Designer Name"
+msgstr ""
+
+#: admin/admin-settings.php:384
+msgid "Developer Name"
+msgstr ""
+
+#: admin/admin-settings.php:390
+msgid "Copyright Name"
+msgstr ""
+
+#: admin/admin-settings.php:396
+msgid "Owner Name"
+msgstr ""
+
+#: admin/admin-settings.php:402
+msgid "Publisher Name"
+msgstr ""
+
+#: admin/admin-settings.php:408
+msgid "Managed By"
+msgstr ""
+
+#: admin/admin-settings.php:414
+msgid "Powered By"
+msgstr ""
+
+#: admin/admin-settings.php:419
+msgid "Acknowledgment"
+msgstr ""
+
+#: admin/admin-settings.php:429
+msgid "Footer Link Settings"
+msgstr ""
+
+#: admin/admin-settings.php:432
+msgid "Display Text"
+msgstr ""
+
+#. translators: %1$s to %5$s are HTML tag names, for example <strong>.
+#: admin/admin-settings.php:439
+#, php-format
+msgid "You can use %1$s, %2$s, %3$s, %4$s, and %5$s tags."
+msgstr ""
+
+#. translators: %1$s and %2$s are HTML tag names, for example <span>.
+#: admin/admin-settings.php:451
+#, php-format
+msgid "You can use CSS classes for %1$s and %2$s elements."
+msgstr ""
+
+#: admin/admin-settings.php:461
+msgid "Link URL"
+msgstr ""
+
+#: admin/admin-settings.php:467
+msgid "Placement Options"
+msgstr ""
+
+#: admin/admin-settings.php:472
+msgid "Auto-insert"
+msgstr ""
+
+#: admin/admin-settings.php:473
+msgid "Shortcode"
+msgstr ""
+
+#: admin/admin-settings.php:474
+msgid "PHP Snippet"
+msgstr ""
+
+#: admin/admin-settings.php:490
+msgid "Link styling"
+msgstr ""
+
+#: admin/admin-settings.php:495
+msgid "Style in Acknowledgify"
+msgstr ""
+
+#: admin/admin-settings.php:496
+msgid "Style with my own CSS"
+msgstr ""
+
+#. translators: %1$s is the CSS class .ack-footer-link, %2$s is the Custom CSS Class field name.
+#: admin/admin-settings.php:513
+#, php-format
+msgid "Acknowledgify will output no inline styles. Target %1$s, plus anything you enter in %2$s, from your theme, page builder or CSS plugin."
+msgstr ""
+
+#: admin/admin-settings.php:515
+#: admin/admin-settings.php:578
+msgid "Custom CSS Class"
+msgstr ""
+
+#: admin/admin-settings.php:522
+msgid "Text Colour"
+msgstr ""
+
+#: admin/admin-settings.php:528
+msgid "Background Colour"
+msgstr ""
+
+#: admin/admin-settings.php:532
+msgid "Leave empty for no background."
+msgstr ""
+
+#: admin/admin-settings.php:537
+msgid "Alignment"
+msgstr ""
+
+#: admin/admin-settings.php:542
+msgid "Theme default"
+msgstr ""
+
+#: admin/admin-settings.php:543
+msgid "Left"
+msgstr ""
+
+#: admin/admin-settings.php:544
+msgid "Centre"
+msgstr ""
+
+#: admin/admin-settings.php:545
+msgid "Right"
+msgstr ""
+
+#: admin/admin-settings.php:561
+msgid "Font Size"
+msgstr ""
+
+#: admin/admin-settings.php:585
+msgid "Shortcode instructions"
+msgstr ""
+
+#: admin/admin-settings.php:588
+msgid "You can also use this shortcode in your content (post, page, post type...):"
+msgstr ""
+
+#: admin/admin-settings.php:594
+msgid "PHP Snippet instructions"
+msgstr ""
+
+#. translators: %s is a theme file name, for example header.php.
+#: admin/admin-settings.php:600
+#, php-format
+msgid "Copy and paste this function into your theme (e.g. %s) to enable your breadcrumbs:"
+msgstr ""
+
+#: admin/admin-settings.php:605
+msgid "This function accepts 1 parameter: true/false for echo/return Default:true."
+msgstr ""
+
+#: admin/admin-settings.php:651
+msgid "Choose a color"
+msgstr ""
+
+#: admin/admin-settings.php:652
+msgid "Invalid color selected. Please try again or refresh the page."
+msgstr ""
+
+#: admin/admin-settings.php:704
+msgid "Please select a JSON file to import."
+msgstr ""
+
+#: admin/admin-settings.php:705
+msgid "Import successful!"
+msgstr ""
+
+#: admin/admin-settings.php:706
+msgid "Import failed. Check the console for details."
+msgstr ""
+
+#: admin/admin-settings.php:707
+msgid "Invalid JSON file. Please check the file format."
+msgstr ""
+
+#: admin/admin-settings.php:708
+msgid "Dismiss this notice."
+msgstr ""
+
+#: admin/admin-settings.php:823
+msgid "You do not have permission to export settings."
+msgstr ""
+
+#: admin/admin-settings.php:826
+#: admin/admin-settings.php:893
+msgid "Invalid request method."
+msgstr ""
+
+#: admin/admin-settings.php:830
+#: admin/admin-settings.php:898
+msgid "Security check failed."
+msgstr ""
+
+#: admin/admin-settings.php:847
+msgid "Error exporting settings."
+msgstr ""
+
+#: admin/admin-settings.php:889
+msgid "Permission denied."
+msgstr ""
+
+#: admin/admin-settings.php:902
+msgid "No settings provided."
+msgstr ""
+
+#: admin/admin-settings.php:913
+msgid "Invalid JSON format. Please check your file."
+msgstr ""
+
+#: admin/admin-settings.php:929
+msgid "No recognised Acknowledgify settings found in this file."
+msgstr ""
+
+#. translators: %d is the number of settings imported.
+#: admin/admin-settings.php:944
+#, php-format
+msgid "Settings imported successfully. %d setting was applied."
+msgid_plural "Settings imported successfully. %d settings were applied."
+msgstr[0] ""
+msgstr[1] ""
+
+#: admin/admin-settings.php:957
+msgid "Settings imported and saved successfully."
 msgstr ""

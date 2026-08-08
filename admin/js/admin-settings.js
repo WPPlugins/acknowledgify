@@ -110,19 +110,15 @@
         $('#custom_template_content').on('input', updateCustomPreview);
         updateCustomPreview();
 
-        // Handles the change of the section when a new placement option is selected.
+        // Placement only controls the placement instructions now. Styling is
+        // independent of it and follows the Link styling setting instead.
         function onPlacementOptionChange(){
             var template = $('#placement-options').val();
 
             $('#shortcode-section, #php-section').hide();
-            $('#text-colour-section, #font-size-section').hide();
 
             switch(template)
             {
-                case 'auto_insert':
-                    //Display text color and font size only when Auto-Insert mode is enabled.
-                    $('#text-colour-section, #font-size-section').show();
-                    break;
                 case 'shortcode':
                     $('#shortcode-section').show();
                     break;
@@ -134,6 +130,19 @@
 
         $('#placement-options').on('change', onPlacementOptionChange);
         onPlacementOptionChange();
+
+        // Styling controls follow the Link styling mode, in every placement mode.
+        function onStyleModeChange(){
+            var mode = $('#style-mode').val();
+            var usesPluginStyling = (mode !== 'external');
+
+            $('#text-colour-section, #bg-colour-section, #alignment-section, #font-size-section')
+                .toggle(usesPluginStyling);
+            $('#style-mode-external-help').toggle(!usesPluginStyling);
+        }
+
+        $('#style-mode').on('change', onStyleModeChange);
+        onStyleModeChange();
 
         // Handles the change of the section when a new custom template option is selected.
         function onCustomTemplateOptionChange () {
@@ -172,53 +181,105 @@
             $('#acknowledgify_import_input').click(); // Trigger file selection
         });
 
+        /**
+         * Render a dismissible WordPress admin notice.
+         *
+         * Replaces the previous modal dialogs, which were unstyled, did not
+         * match wp-admin, and were poor for screen reader users.
+         */
+        function ackShowNotice(type, message) {
+            $('.acknowledgify-notice').remove();
+
+            var $notice = $('<div class="notice acknowledgify-notice is-dismissible"></div>')
+                .addClass(type === 'success' ? 'notice-success' : 'notice-error')
+                .append($('<p></p>').text(message));
+
+            var $dismiss = $('<button type="button" class="notice-dismiss"></button>')
+                .append($('<span class="screen-reader-text"></span>').text(acknowledgify_vars.MSG_DISMISS));
+
+            $dismiss.on('click', function() {
+                $notice.remove();
+            });
+
+            $notice.append($dismiss);
+
+            var $wrap = $('.wrap').first();
+
+            if ($wrap.find('h1').length) {
+                $wrap.find('h1').first().after($notice);
+            } else {
+                $wrap.prepend($notice);
+            }
+
+            $('html, body').animate({ scrollTop: 0 }, 200);
+
+            if (window.wp && wp.a11y && wp.a11y.speak) {
+                wp.a11y.speak(message);
+            }
+        }
+
+        /**
+         * Pull a message out of a server response, whatever shape it arrived in.
+         */
+        function ackMessage(payload, fallback) {
+            if (payload && payload.data && payload.data.message) {
+                return payload.data.message;
+            }
+            if (payload && typeof payload.data === 'string' && payload.data) {
+                return payload.data;
+            }
+            return fallback;
+        }
+
         // Handle import when the "Import Settings" button is clicked
         $('#acknowledgify_import_settings_button').on('click', function(e) {
-            //e.preventDefault();
-    
-            let fileInput = $('#acknowledgify_import_file')[0];
-            let file = fileInput.files[0];
-    
+            e.preventDefault();
+
+            var fileInput = $('#acknowledgify_import_file')[0];
+            var file = fileInput && fileInput.files[0];
+
             if (!file) {
-                alert(acknowledgify_vars.MSG_SELECT_FILE);
+                ackShowNotice('error', acknowledgify_vars.MSG_SELECT_FILE);
                 return;
             }
-    
-            // Ensure file is a JSON file
-            if (file.type !== "application/json") {
-                alert(acknowledgify_vars.MSG_UPLOAD_VALID_JSON);
-                return;
-            }
-    
-            let reader = new FileReader();
-    
+
+            // No MIME type check: browsers report .json inconsistently (often an
+            // empty string or text/plain), so it rejects valid files while
+            // providing no security benefit. The server validates instead, and
+            // the input already carries accept=".json" as a hint.
+            var reader = new FileReader();
+
             reader.onload = function(event) {
-                try {
-                    let jsonData = JSON.parse(event.target.result);
-    
-                    // Send data to server via AJAX
-                    $.ajax({
-                        url: acknowledgify_vars.admin_url + "?action=" + acknowledgify_vars.import_action,
-                        type: 'POST',
-						data: { 
-                            settings: JSON.stringify(jsonData),
-                            acknowledgify_nonce: acknowledgify_vars.nonce
-                        },
-                        success: function(response) {
-                            alert(acknowledgify_vars.MSG_IMPORT_SUCCESS);
+                // Post the file text as-is and let the server decode and
+                // validate it, so both paths agree on what is acceptable.
+                $.ajax({
+                    url: acknowledgify_vars.admin_url + "?action=" + acknowledgify_vars.import_action,
+                    type: 'POST',
+                    dataType: 'json',
+                    data: {
+                        settings: event.target.result,
+                        acknowledgify_nonce: acknowledgify_vars.nonce
+                    },
+                    success: function(response) {
+                        // A 2xx response is not proof of success: wp_send_json_error()
+                        // returns 200 with success:false unless given a status code.
+                        if (response && response.success) {
                             location.reload();
-                        },
-                        error: function(xhr, status, error) {
-                            console.error('Import failed:', error, xhr.responseText);
-                            alert(acknowledgify_vars.MSG_IMPORT_FAILED);
+                            return;
                         }
-                    });
-                } catch (err) {
-                    alert(acknowledgify_vars.MSG_INVALID_JSON);
-                    console.error('Parsing error:', err);
-                }
+
+                        ackShowNotice('error', ackMessage(response, acknowledgify_vars.MSG_IMPORT_FAILED));
+                    },
+                    error: function(xhr) {
+                        ackShowNotice('error', ackMessage(xhr.responseJSON, acknowledgify_vars.MSG_IMPORT_FAILED));
+                    }
+                });
             };
-    
+
+            reader.onerror = function() {
+                ackShowNotice('error', acknowledgify_vars.MSG_INVALID_JSON);
+            };
+
             reader.readAsText(file);
         });
     });

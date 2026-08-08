@@ -2,9 +2,9 @@
 Contributors: madeneat
 Tags: acknowledgments, meta tags, footer links, humans.txt, credits
 Requires at least: 6.4
-Tested up to: 6.8
+Tested up to: 7.0.3
 Requires PHP: 8.0 
-Stable tag: 1.1.4
+Stable tag: 1.1.5
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 Website: https://acknowledgify.com/
@@ -79,6 +79,17 @@ You can report security bugs through the Patchstack Vulnerability Disclosure Pro
 
 
 == Changelog ==
+
+= 1.1.5 =
+* Fixed permalinks issue - canonical redirects are no longer disabled site-wide
+* humans.txt now returns a proper 404 when the feature is disabled
+* Removed redundant rewrite rules flush on every page load
+* Fixed humans.txt escaping - names such as "Smith & Jones" and multi-line custom templates now appear exactly as entered
+* Footer acknowledgment link now includes rel="noopener"
+* New "Link styling" option - Text Colour and Font Size now apply in all three placement modes, or can be switched off entirely so you can style .ack-footer-link with your own CSS. Existing sites keep their current appearance.
+* acknowledgify_display_madeby_footer() now accepts true/false to echo or return, matching the documented behaviour
+* Settings are now saved and sanitised correctly, and the Managed By meta tag no longer discards its value
+* Import now reports accurate errors instead of always claiming success
 
 = 1.1.4 =
 * Security patches

@@ -12,6 +12,7 @@
 namespace Acknowledgify\Admin;
 
 use Acknowledgify\Includes\Helper;
+use Acknowledgify\Includes\Humans_txt;
 
 // Exit if accessed directly.
 if ( ! defined( 'ABSPATH' ) ) {
@@ -112,9 +113,22 @@ class Settings {
 								<th scope="row"><?php esc_html_e( 'Select Template', 'acknowledgify' ); ?></th>
 								<td>
 									<select name="acknowledgify_settings[humans_template]" id="humans_template_selector">
-										<option value="freelancer" <?php selected( Helper::get_setting('humans_template', ''), 'freelancer' ); ?>><?php esc_html_e( 'Freelancer Template', 'acknowledgify' ); ?></option>
-										<option value="agency" <?php selected( Helper::get_setting('humans_template', ''), 'agency' ); ?>><?php esc_html_e( 'Agency Template', 'acknowledgify' ); ?></option>
-										<option value="custom" <?php selected( Helper::get_setting('humans_template', ''), 'custom' ); ?>><?php esc_html_e( 'Custom Template', 'acknowledgify' ); ?></option>
+										<?php
+										$template_labels = array(
+											'freelancer' => __( 'Freelancer Template', 'acknowledgify' ),
+											'agency'     => __( 'Agency Template', 'acknowledgify' ),
+											'custom'     => __( 'Custom Template', 'acknowledgify' ),
+										);
+										$template_current = Helper::get_setting( 'humans_template' );
+										foreach ( Helper::get_allowed_values()['humans_template'] as $template_value ) {
+											printf(
+												'<option value="%1$s" %2$s>%3$s</option>',
+												esc_attr( $template_value ),
+												selected( $template_current, $template_value, false ),
+												esc_html( $template_labels[ $template_value ] ?? $template_value )
+											);
+										}
+										?>
 									</select>
 								</td>
 							</tr>
@@ -275,36 +289,37 @@ class Settings {
 								<tr>
 								<th><?php esc_html_e( 'Recommended Choices', 'acknowledgify' ); ?></th>
 									<td>
-										<select name="acknowledgify_settings[custom]" id="custom_selector">
+										<!-- Helper control for the copy-paste button below; not a stored setting. -->
+										<select id="custom_selector">
 											<optgroup label="<?php esc_attr_e( 'Team & Credits', 'acknowledgify' ); ?>">
-												<option value="name" <?php selected( Helper::get_setting('custom', ''), 'name' ); ?>><?php esc_html_e( 'Individual or Company Name', 'acknowledgify' ); ?></option>
-												<option value="role" <?php selected( Helper::get_setting('custom', ''), 'role' ); ?>><?php esc_html_e( 'Role/Contribution', 'acknowledgify' ); ?></option>
-												<option value="website" <?php selected( Helper::get_setting('custom', ''), 'website' ); ?>><?php esc_html_e( 'Website/Portfolio', 'acknowledgify' ); ?></option>
-												<option value="contact" <?php selected( Helper::get_setting('custom', ''), 'contact' ); ?>><?php esc_html_e( 'Contact Info', 'acknowledgify' ); ?></option>
-												<option value="location" <?php selected( Helper::get_setting('custom', ''), 'location' ); ?>><?php esc_html_e( 'Location (Optional)', 'acknowledgify' ); ?></option>
+												<option value="name"><?php esc_html_e( 'Individual or Company Name', 'acknowledgify' ); ?></option>
+												<option value="role"><?php esc_html_e( 'Role/Contribution', 'acknowledgify' ); ?></option>
+												<option value="website"><?php esc_html_e( 'Website/Portfolio', 'acknowledgify' ); ?></option>
+												<option value="contact"><?php esc_html_e( 'Contact Info', 'acknowledgify' ); ?></option>
+												<option value="location"><?php esc_html_e( 'Location (Optional)', 'acknowledgify' ); ?></option>
 											</optgroup>
 											<optgroup label="<?php esc_attr_e( 'Project Information', 'acknowledgify' ); ?>">
-												<option value="project" <?php selected( Helper::get_setting('custom', ''), 'project' ); ?>><?php esc_html_e( 'Project Name', 'acknowledgify' ); ?></option>
-												<option value="type" <?php selected( Helper::get_setting('custom', ''), 'type' ); ?>><?php esc_html_e( 'Project Type', 'acknowledgify' ); ?></option>
-												<option value="date" <?php selected( Helper::get_setting('custom', ''), 'date' ); ?>><?php esc_html_e( 'Completion Date', 'acknowledgify' ); ?></option>
+												<option value="project"><?php esc_html_e( 'Project Name', 'acknowledgify' ); ?></option>
+												<option value="type"><?php esc_html_e( 'Project Type', 'acknowledgify' ); ?></option>
+												<option value="date"><?php esc_html_e( 'Completion Date', 'acknowledgify' ); ?></option>
 											</optgroup>
 											<optgroup label="<?php esc_attr_e( 'Technologies Used', 'acknowledgify' ); ?>">
-												<option value="cms" <?php selected( Helper::get_setting('custom', ''), 'cms' ); ?>><?php esc_html_e( 'CMS or Framework', 'acknowledgify' ); ?></option>
-												<option value="frontend" <?php selected( Helper::get_setting('custom', ''), 'frontend' ); ?>><?php esc_html_e( 'Frontend Stack', 'acknowledgify' ); ?></option>
-												<option value="backend" <?php selected( Helper::get_setting('custom', ''), 'backend' ); ?>><?php esc_html_e( 'Backend Stack', 'acknowledgify' ); ?></option>
-												<option value="hosting" <?php selected( Helper::get_setting('custom', ''), 'hosting' ); ?>><?php esc_html_e( 'Hosting Provider', 'acknowledgify' ); ?></option>
-												<option value="security" <?php selected( Helper::get_setting('custom', ''), 'security' ); ?>><?php esc_html_e( 'Security & Performance Tools', 'acknowledgify' ); ?></option>
+												<option value="cms"><?php esc_html_e( 'CMS or Framework', 'acknowledgify' ); ?></option>
+												<option value="frontend"><?php esc_html_e( 'Frontend Stack', 'acknowledgify' ); ?></option>
+												<option value="backend"><?php esc_html_e( 'Backend Stack', 'acknowledgify' ); ?></option>
+												<option value="hosting"><?php esc_html_e( 'Hosting Provider', 'acknowledgify' ); ?></option>
+												<option value="security"><?php esc_html_e( 'Security & Performance Tools', 'acknowledgify' ); ?></option>
 											</optgroup>
 											<optgroup label="<?php esc_attr_e( 'Licensing & Copyright', 'acknowledgify' ); ?>">
-												<option value="copyright" <?php selected( Helper::get_setting('custom', ''), 'copyright' ); ?>><?php esc_html_e( 'Copyright Holder', 'acknowledgify' ); ?></option>
-												<option value="license" <?php selected( Helper::get_setting('custom', ''), 'license' ); ?>><?php esc_html_e( 'License Type', 'acknowledgify' ); ?></option>
+												<option value="copyright"><?php esc_html_e( 'Copyright Holder', 'acknowledgify' ); ?></option>
+												<option value="license"><?php esc_html_e( 'License Type', 'acknowledgify' ); ?></option>
 											</optgroup>
 											<optgroup label="<?php esc_attr_e( 'Acknowledgments & Special Thanks', 'acknowledgify' ); ?>">
-												<option value="thanks" <?php selected( Helper::get_setting('custom', ''), 'thanks' ); ?>><?php esc_html_e( 'People or Teams', 'acknowledgify' ); ?></option>
-												<option value="powered" <?php selected( Helper::get_setting('custom', ''), 'powered' ); ?>><?php esc_html_e( 'Frameworks & Tools', 'acknowledgify' ); ?></option>
+												<option value="thanks"><?php esc_html_e( 'People or Teams', 'acknowledgify' ); ?></option>
+												<option value="powered"><?php esc_html_e( 'Frameworks & Tools', 'acknowledgify' ); ?></option>
 											</optgroup>
 											<optgroup label="<?php esc_attr_e( 'Last Updated', 'acknowledgify' ); ?>">
-												<option value="update" <?php selected( Helper::get_setting('custom', ''), 'update' ); ?>><?php esc_html_e( 'Update Date', 'acknowledgify' ); ?></option>
+												<option value="update"><?php esc_html_e( 'Update Date', 'acknowledgify' ); ?></option>
 											</optgroup>
 											
 										</select>
@@ -416,11 +431,28 @@ class Settings {
 							<tr>
 								<th scope="row"><?php esc_html_e( 'Display Text', 'acknowledgify' ); ?></th>
 								<td>
-									<input type="text" name="acknowledgify_settings[footer_link_text]" value="<?php echo esc_attr( Helper::get_setting('footer_link_text', 'Made by Acknowledgify') ); ?>" class="regular-text" />
+									<input type="text" name="acknowledgify_settings[footer_link_text]" value="<?php echo esc_attr( Helper::get_setting('footer_link_text') ); ?>" class="regular-text" />
 									<div class="ack-desc">
-										<p>You can use &lt;strong&gt;, &lt;em&gt;, &lt;b&gt;, &lt;i&gt;, and &lt;u&gt; tags.</p>
+										<p><?php
+										printf(
+											/* translators: %1$s to %5$s are HTML tag names, for example <strong>. */
+											esc_html__( 'You can use %1$s, %2$s, %3$s, %4$s, and %5$s tags.', 'acknowledgify' ),
+											esc_html( '<strong>' ),
+											esc_html( '<em>' ),
+											esc_html( '<b>' ),
+											esc_html( '<i>' ),
+											esc_html( '<u>' )
+										);
+										?></p>
 										<p><code>Made by &lt;em&gt;Acknowledgify&lt;/em&gt;</code></p>
-										<p>You can use CSS classes for &lt;span&gt; and &lt;div&gt; elements.</p>
+										<p><?php
+										printf(
+											/* translators: %1$s and %2$s are HTML tag names, for example <span>. */
+											esc_html__( 'You can use CSS classes for %1$s and %2$s elements.', 'acknowledgify' ),
+											esc_html( '<span>' ),
+											esc_html( '<div>' )
+										);
+										?></p>
 										<p><code>Made by &lt;div class="ack-desc"&gt;Acknowledgify&lt;/div&gt;</code></p>
 									</div>
 								</td>
@@ -428,37 +460,117 @@ class Settings {
 							<tr>
 								<th scope="row"><?php esc_html_e( 'Link URL', 'acknowledgify' ); ?></th>
 								<td>
-									<input type="url" name="acknowledgify_settings[footer_link_url]" value="<?php echo esc_attr( Helper::get_setting('footer_link_url', 'https://acknowledgify.com') ); ?>" class="regular-text" />
+									<input type="url" name="acknowledgify_settings[footer_link_url]" value="<?php echo esc_attr( Helper::get_setting('footer_link_url') ); ?>" class="regular-text" />
 								</td>
 							</tr>
 							<tr>
 								<th scope="row"><?php esc_html_e( 'Placement Options', 'acknowledgify' ); ?></th>
 								<td>
 									<select name="acknowledgify_settings[footer_placement_options]" id = "placement-options">
-										<option value="auto_insert" <?php selected( Helper::get_setting('footer_placement_options', ''), 'auto_insert' ); ?>>Auto-insert</option>
-										<option value="shortcode" <?php selected( Helper::get_setting('footer_placement_options', ''), 'shortcode' ); ?>>Shortcode</option>
-										<option value="php_snippet" <?php selected( Helper::get_setting('footer_placement_options', ''), 'php_snippet' ); ?>>PHP Snippet</option>
+										<?php
+										$placement_labels = array(
+											'auto_insert' => __( 'Auto-insert', 'acknowledgify' ),
+											'shortcode'   => __( 'Shortcode', 'acknowledgify' ),
+											'php_snippet' => __( 'PHP Snippet', 'acknowledgify' ),
+										);
+										$placement_current = Helper::get_setting( 'footer_placement_options' );
+										foreach ( Helper::get_allowed_values()['footer_placement_options'] as $placement_value ) {
+											printf(
+												'<option value="%1$s" %2$s>%3$s</option>',
+												esc_attr( $placement_value ),
+												selected( $placement_current, $placement_value, false ),
+												esc_html( $placement_labels[ $placement_value ] ?? $placement_value )
+											);
+										}
+										?>
 									</select>
+								</td>
+							</tr>
+							<tr>
+								<th scope="row"><?php esc_html_e( 'Link styling', 'acknowledgify' ); ?></th>
+								<td>
+									<select name="acknowledgify_settings[footer_style_mode]" id="style-mode">
+										<?php
+										$style_labels = array(
+											'plugin'   => __( 'Style in Acknowledgify', 'acknowledgify' ),
+											'external' => __( 'Style with my own CSS', 'acknowledgify' ),
+										);
+										$style_current = Helper::get_setting( 'footer_style_mode' );
+										foreach ( Helper::get_allowed_values()['footer_style_mode'] as $style_value ) {
+											printf(
+												'<option value="%1$s" %2$s>%3$s</option>',
+												esc_attr( $style_value ),
+												selected( $style_current, $style_value, false ),
+												esc_html( $style_labels[ $style_value ] ?? $style_value )
+											);
+										}
+										?>
+									</select>
+									<div class="ack-desc" id="style-mode-external-help">
+										<p><?php
+										printf(
+											/* translators: %1$s is the CSS class .ack-footer-link, %2$s is the Custom CSS Class field name. */
+											esc_html__( 'Acknowledgify will output no inline styles. Target %1$s, plus anything you enter in %2$s, from your theme, page builder or CSS plugin.', 'acknowledgify' ),
+											'.ack-footer-link',
+											esc_html__( 'Custom CSS Class', 'acknowledgify' )
+										);
+										?></p>
+									</div>
 								</td>
 							</tr>
 							<tr id="text-colour-section">
 								<th scope="row"><?php esc_html_e( 'Text Colour', 'acknowledgify' ); ?></th>
 								<td>
-									<input type="text" name="acknowledgify_settings[footer_text_color]" value="<?php echo esc_attr( Helper::get_setting('footer_text_color', '#000000') ); ?>" class="regular-text ack-color-picker" />
+									<input type="text" name="acknowledgify_settings[footer_text_color]" value="<?php echo esc_attr( Helper::get_setting('footer_text_color') ); ?>" class="regular-text ack-color-picker" />
+								</td>
+							</tr>
+							<tr id="bg-colour-section">
+								<th scope="row"><?php esc_html_e( 'Background Colour', 'acknowledgify' ); ?></th>
+								<td>
+									<input type="text" name="acknowledgify_settings[footer_bg_color]" value="<?php echo esc_attr( Helper::get_setting('footer_bg_color') ); ?>" class="regular-text ack-color-picker" />
+									<div class="ack-desc">
+										<p><?php esc_html_e( 'Leave empty for no background.', 'acknowledgify' ); ?></p>
+									</div>
+								</td>
+							</tr>
+							<tr id="alignment-section">
+								<th scope="row"><?php esc_html_e( 'Alignment', 'acknowledgify' ); ?></th>
+								<td>
+									<select name="acknowledgify_settings[footer_alignment]">
+										<?php
+										$alignment_labels = array(
+											'inherit' => __( 'Theme default', 'acknowledgify' ),
+											'left'    => __( 'Left', 'acknowledgify' ),
+											'center'  => __( 'Centre', 'acknowledgify' ),
+											'right'   => __( 'Right', 'acknowledgify' ),
+										);
+										$alignment_current = Helper::get_setting( 'footer_alignment' );
+										foreach ( Helper::get_allowed_values()['footer_alignment'] as $alignment_value ) {
+											printf(
+												'<option value="%1$s" %2$s>%3$s</option>',
+												esc_attr( $alignment_value ),
+												selected( $alignment_current, $alignment_value, false ),
+												esc_html( $alignment_labels[ $alignment_value ] ?? $alignment_value )
+											);
+										}
+										?>
+									</select>
 								</td>
 							</tr>
 							<tr id="font-size-section">
 								<th scope="row"><?php esc_html_e( 'Font Size', 'acknowledgify' ); ?></th>
 								<td>
 									<select name="acknowledgify_settings[footer_font_size]">
-										<option value="8px" <?php selected( Helper::get_setting('footer_font_size', ''), '8px' ); ?>>8px</option>
-										<option value="9px" <?php selected( Helper::get_setting('footer_font_size', ''), '9px' ); ?>>9px</option>
-										<option value="10px" <?php selected( Helper::get_setting('footer_font_size', ''), '10px' ); ?>>10px</option>
-										<option value="11px" <?php selected( Helper::get_setting('footer_font_size', ''), '11px' ); ?>>11px</option>
-										<option value="12px" <?php selected( Helper::get_setting('footer_font_size', ''), '12px' ); ?>>12px</option>
-										<option value="14px" <?php selected( Helper::get_setting('footer_font_size', ''), '14px' ); ?>>14px</option>
-										<option value="16px" <?php selected( Helper::get_setting('footer_font_size', ''), '16px' ); ?>>16px</option>
-										<option value="18px" <?php selected( Helper::get_setting('footer_font_size', ''), '18px' ); ?>>18px</option>
+										<?php
+										$font_size_current = Helper::get_setting( 'footer_font_size' );
+										foreach ( Helper::get_allowed_values()['footer_font_size'] as $font_size_value ) {
+											printf(
+												'<option value="%1$s" %2$s>%1$s</option>',
+												esc_attr( $font_size_value ),
+												selected( $font_size_current, $font_size_value, false )
+											);
+										}
+										?>
 									</select>
 								</td>
 							</tr>
@@ -473,7 +585,7 @@ class Settings {
 								<th scope="row"><?php esc_html_e( 'Shortcode instructions', 'acknowledgify' ); ?></th>
 								<td>
 									<div class="ack-desc">
-										<p>You can also use this shortcode in your content (post, page, post type...):</p>
+										<p><?php esc_html_e( 'You can also use this shortcode in your content (post, page, post type...):', 'acknowledgify' ); ?></p>
 										<p><code>[acknowledgify_madeby_footer]</code></p>
 									</div>
 								</td>
@@ -482,9 +594,15 @@ class Settings {
 								<th scope="row"><?php esc_html_e( 'PHP Snippet instructions', 'acknowledgify' ); ?></th>
 								<td >
 									<div class="ack-desc">
-										<p>Copy and paste this function into your theme (e.g. header.php) to enable your breadcrumbs:</p>
+										<p><?php
+										printf(
+											/* translators: %s is a theme file name, for example header.php. */
+											esc_html__( 'Copy and paste this function into your theme (e.g. %s) to enable your breadcrumbs:', 'acknowledgify' ),
+											'header.php'
+										);
+										?></p>
 										<p><code>&lt;?php if (function_exists(&#039;acknowledgify_display_madeby_footer&#039;)) { echo acknowledgify_display_madeby_footer(); } ?&gt;</code></p>
-										<p>This function accepts 1 parameter: true/false for echo/return Default:true.</p>
+										<p><?php esc_html_e( 'This function accepts 1 parameter: true/false for echo/return Default:true.', 'acknowledgify' ); ?></p>
 									</div>
 								</td>
 							</tr>
@@ -534,14 +652,18 @@ class Settings {
 			'invalid_color'      => __( 'Invalid color selected. Please try again or refresh the page.', 'acknowledgify' ),
 		] );
 
-		// Enqueue the admin settings script
-		wp_enqueue_script( 
-			'admin-settings-script', 
-			$plugin_url . 'js/admin-settings.js', 
-			[ 'jquery' ], 
+		// Enqueue the admin settings script. wp-a11y lets injected notices be
+		// announced to screen readers.
+		wp_enqueue_script(
+			'admin-settings-script',
+			$plugin_url . 'js/admin-settings.js',
+			[ 'jquery', 'wp-a11y' ],
 			$plugin_version,  // Explicit version number
-			true 
+			true
 		);
+
+		// Translated labels shared by the humans.txt output and the live preview.
+		$labels = Humans_txt::get_labels();
 
 		// Pass the PHP constants to JavaScript
 		wp_localize_script( 'admin-settings-script', 'acknowledgify_vars', array(
@@ -555,66 +677,66 @@ class Settings {
 			'HEADER_FIXED' => ACKNOWLEDGIFY_HUMANS_TXT_HEADER,
 			
 			// Add freelancer specific labels
-			'FREELANCER_HEADER' => ACKNOWLEDGIFY_SECTION_FREELANCER,
-			'FREELANCER_LABEL' => ACKNOWLEDGIFY_LABEL_FREELANCER_NAME, 
-			'WEBSITE_LABEL' => ACKNOWLEDGIFY_LABEL_FREELANCER_WEBSITE,
-			'EMAIL_LABEL' => ACKNOWLEDGIFY_LABEL_FREELANCER_EMAIL,
-			'LOCATION_LABEL' => ACKNOWLEDGIFY_LABEL_FREELANCER_LOCATION,
-			'PROJECT_CREDITS_HEADER' => ACKNOWLEDGIFY_SECTION_PROJECT_CREDITS,
-			'PROJECT_LABEL' => ACKNOWLEDGIFY_LABEL_FREELANCER_PROJECT,
-			'ROLE_LABEL' => ACKNOWLEDGIFY_LABEL_FREELANCER_ROLE,
-			'THANKS_TO_LABEL' => ACKNOWLEDGIFY_LABEL_FREELANCER_THANKS_TO,
+			'FREELANCER_HEADER' => $labels['section_freelancer'] . "\n",
+			'FREELANCER_LABEL' => $labels['freelancer_name'],
+			'WEBSITE_LABEL' => $labels['freelancer_website'],
+			'EMAIL_LABEL' => $labels['freelancer_email'],
+			'LOCATION_LABEL' => $labels['freelancer_location'],
+			'PROJECT_CREDITS_HEADER' => "\n" . $labels['section_project_credits'] . "\n",
+			'PROJECT_LABEL' => $labels['freelancer_project'],
+			'ROLE_LABEL' => $labels['freelancer_role'],
+			'THANKS_TO_LABEL' => $labels['freelancer_thanks_to'],
 
 			// Add agency specific labels
-			'AGENCY_HEADER' => ACKNOWLEDGIFY_SECTION_TEAM,
-			'AGENCY_LABEL' => ACKNOWLEDGIFY_LABEL_AGENCY_NAME,
-			'AGENCY_WEBSITE_LABEL' => ACKNOWLEDGIFY_LABEL_AGENCY_WEBSITE,
-			'AGENCY_CONTACT_LABEL' => ACKNOWLEDGIFY_LABEL_AGENCY_CONTACT,
-			'AGENCY_LOCATION_LABEL' => ACKNOWLEDGIFY_LABEL_AGENCY_LOCATION,
-			'AGENCY_PROJECT_LABEL' => ACKNOWLEDGIFY_LABEL_AGENCY_PROJECT,
-			'AGENCY_DESIGN_LABEL' => ACKNOWLEDGIFY_LABEL_AGENCY_DESIGN,
-			'AGENCY_DEVELOPMENT_LABEL' => ACKNOWLEDGIFY_LABEL_AGENCY_DEVELOPMENT,
-			'AGENCY_SEO_LABEL' => ACKNOWLEDGIFY_LABEL_AGENCY_SEO,
-			'AGENCY_HOSTING_LABEL' => ACKNOWLEDGIFY_LABEL_AGENCY_HOSTING,
-			'AGENCY_THANKS_LABEL' => ACKNOWLEDGIFY_LABEL_AGENCY_THANKS,
+			'AGENCY_HEADER' => $labels['section_team'] . "\n",
+			'AGENCY_LABEL' => $labels['agency_name'],
+			'AGENCY_WEBSITE_LABEL' => $labels['agency_website'],
+			'AGENCY_CONTACT_LABEL' => $labels['agency_contact'],
+			'AGENCY_LOCATION_LABEL' => $labels['agency_location'],
+			'AGENCY_PROJECT_LABEL' => $labels['agency_project'],
+			'AGENCY_DESIGN_LABEL' => $labels['agency_design'],
+			'AGENCY_DEVELOPMENT_LABEL' => $labels['agency_development'],
+			'AGENCY_SEO_LABEL' => $labels['agency_seo'],
+			'AGENCY_HOSTING_LABEL' => $labels['agency_hosting'],
+			'AGENCY_THANKS_LABEL' => $labels['agency_thanks'],
 
 			// Alert Message
 			'MSG_SELECT_FILE' => __('Please select a JSON file to import.', 'acknowledgify'),
-			'MSG_UPLOAD_VALID_JSON' => __('Please upload a valid JSON file.', 'acknowledgify'),
 			'MSG_IMPORT_SUCCESS' => __('Import successful!', 'acknowledgify'),
 			'MSG_IMPORT_FAILED' => __('Import failed. Check the console for details.', 'acknowledgify'),
 			'MSG_INVALID_JSON' => __('Invalid JSON file. Please check the file format.', 'acknowledgify'),
+			'MSG_DISMISS' => __('Dismiss this notice.', 'acknowledgify'),
 		));
 	}
 
 	/**
-	 * Validate and sanitize settings before saving.
+	 * Sanitize a settings array against the known key allow-list.
+	 *
+	 * Shared by the settings form and the import handler so that both produce
+	 * identical option contents for identical input. Unrecognised keys are
+	 * dropped by construction: the returned array is built from a fixed set of
+	 * keys rather than copied from the input.
+	 *
+	 * @param array $input Raw settings, from a form post or a decoded import file.
+	 * @return array Sanitized settings.
 	 */
-	public static function validate_and_save_settings( $input ) {
-		// Ensure input is an array to prevent errors
+	public static function sanitize_settings( $input ) {
 		if ( ! is_array( $input ) ) {
-			return [];
+			return array();
 		}
 
-		// Verify nonce before processing (only if the request is from an admin page)
-		if ( isset( $_POST['acknowledgify_nonce'] ) ) {
-			$nonce = sanitize_text_field(wp_unslash( $_POST['acknowledgify_nonce'] ));
-
-			if ( ! wp_verify_nonce( $nonce, 'acknowledgify_settings_nonce' ) ) {
-				wp_die( esc_html__( 'Security check failed.', 'acknowledgify' ) );
-			}
-		}
+		$defaults = Helper::get_defaults();
 
 		// Sanitize settings
 		$new_input = array();
-		
+
 		// General Settings.
-		$new_input['enable_humans_txt']  = isset( $input['enable_humans_txt'] ) ? $input['enable_humans_txt'] : 0;
-		$new_input['enable_meta_tags']   = isset( $input['enable_meta_tags'] )   ? $input['enable_meta_tags'] : 0;
-		$new_input['enable_footer_link'] = isset( $input['enable_footer_link'] ) ? $input['enable_footer_link'] : 0;
+		$new_input['enable_humans_txt']  = empty( $input['enable_humans_txt'] ) ? 0 : 1;
+		$new_input['enable_meta_tags']   = empty( $input['enable_meta_tags'] ) ? 0 : 1;
+		$new_input['enable_footer_link'] = empty( $input['enable_footer_link'] ) ? 0 : 1;
 
 		// humans.txt Settings.
-		$new_input['humans_template']       = sanitize_text_field( $input['humans_template'] ?? 'freelancer' );
+		$new_input['humans_template']       = self::sanitize_choice( $input['humans_template'] ?? null, 'humans_template' );
 		$new_input['humans_custom_content'] = wp_kses_post( $input['humans_custom_content'] ?? '' );
 
 		// Freelancer Template Fields.
@@ -650,20 +772,57 @@ class Settings {
 		$new_input['meta_acknowledgment'] = sanitize_text_field( $input['meta_acknowledgment'] ?? '' );
 
 		// Footer Link Settings.
-		$new_input['footer_link_text']    = sanitize_text_field( $input['footer_link_text'] ?? 'Made by Acknowledgify' );
-		$new_input['footer_link_url']     = esc_url_raw( $input['footer_link_url'] ?? 'https://youragency.com' );
-		$new_input['footer_text_color']   = sanitize_hex_color( $input['footer_text_color'] ?? '#000000' );
-		$new_input['footer_font_size']    = sanitize_text_field( $input['footer_font_size'] ?? '16px' );
+		$new_input['footer_link_text']    = sanitize_text_field( $input['footer_link_text'] ?? $defaults['footer_link_text'] );
+		$new_input['footer_link_url']     = esc_url_raw( $input['footer_link_url'] ?? $defaults['footer_link_url'] );
 		$new_input['footer_custom_class'] = sanitize_text_field( $input['footer_custom_class'] ?? '' );
-		$new_input['footer_placement_options'] = sanitize_text_field( $input['footer_placement_options'] ?? 'auto_insert' );
+
+		// sanitize_hex_color() returns null for anything malformed, which would
+		// otherwise be stored and then printed into an inline style attribute.
+		$color = sanitize_hex_color( $input['footer_text_color'] ?? '' );
+		$new_input['footer_text_color'] = ( null === $color || '' === $color )
+			? $defaults['footer_text_color']
+			: $color;
+
+		// Background is optional: an empty value means no background is emitted,
+		// so it must stay empty rather than falling back to a default colour.
+		$bg_color = sanitize_hex_color( (string) ( $input['footer_bg_color'] ?? '' ) );
+		$new_input['footer_bg_color'] = ( null === $bg_color ) ? '' : $bg_color;
+
+		// Fixed-choice settings: anything outside the permitted set becomes the
+		// default. footer_font_size is interpolated into an inline style
+		// attribute by Footer_Link, so free text must never reach it.
+		$new_input['footer_font_size']         = self::sanitize_choice( $input['footer_font_size'] ?? null, 'footer_font_size' );
+		$new_input['footer_placement_options'] = self::sanitize_choice( $input['footer_placement_options'] ?? null, 'footer_placement_options' );
+		$new_input['footer_style_mode']        = self::sanitize_choice( $input['footer_style_mode'] ?? null, 'footer_style_mode' );
+		$new_input['footer_alignment']         = self::sanitize_choice( $input['footer_alignment'] ?? null, 'footer_alignment' );
 
 		return $new_input;
+	}
+
+	/**
+	 * Sanitize a fixed-choice setting against its allow-list.
+	 *
+	 * @param mixed  $value Raw incoming value.
+	 * @param string $key   Setting key, used to look up permitted values.
+	 * @return string A permitted value, or the setting's default.
+	 */
+	private static function sanitize_choice( $value, $key ) {
+		$allowed = Helper::get_allowed_values();
+		$default = Helper::get_default( $key );
+
+		if ( ! isset( $allowed[ $key ] ) ) {
+			return sanitize_text_field( (string) $value );
+		}
+
+		$value = is_scalar( $value ) ? sanitize_text_field( (string) $value ) : '';
+
+		return in_array( $value, $allowed[ $key ], true ) ? $value : $default;
 	}
 	public static function acknowledgify_export_settings() {
 		if ( ! current_user_can('manage_options') ) {
 			wp_die(esc_html__('You do not have permission to export settings.', 'acknowledgify'), 403);
 		}
-		if ( $_SERVER['REQUEST_METHOD'] !== 'GET' ) {
+		if ( ! isset( $_SERVER['REQUEST_METHOD'] ) || 'GET' !== $_SERVER['REQUEST_METHOD'] ) {
 			wp_die(esc_html__('Invalid request method.', 'acknowledgify'), 405);
 		}
 		if ( ! isset($_GET['acknowledgify_nonce']) ||
@@ -679,70 +838,150 @@ class Settings {
 		// Retrieve plugin settings
 		$settings = get_option('acknowledgify_settings', array());
 	
-		// Convert settings to JSON
-		$json_data = json_encode($settings, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES);
-	
-		if ($json_data === false) {
-			wp_die('Error exporting settings.');
+		// Encode once. Measuring one encoder's output while echoing another's
+		// produces a wrong Content-Length whenever the two differ in byte
+		// length, which truncates the download.
+		$json_data = wp_json_encode( $settings, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES );
+
+		if ( false === $json_data ) {
+			wp_die( esc_html__( 'Error exporting settings.', 'acknowledgify' ) );
 		}
-	
+
 		// Set headers for JSON file
-		header('Content-Type: application/json');
-		header('Content-Disposition: attachment; filename="acknowledgify-settings.json"');
-		header('Content-Length: ' . strlen($json_data));
-		header('Pragma: no-cache');
-		header('Expires: 0');
-	
-		// Send JSON response
-		// Ignore WordPress.Security.EscapeOutput.OutputNotEscaped
-		echo wp_json_encode($settings, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES);
+		header( 'Content-Type: application/json; charset=utf-8' );
+		header( 'Content-Disposition: attachment; filename="acknowledgify-settings.json"' );
+		header( 'Content-Length: ' . strlen( $json_data ) );
+		header( 'Pragma: no-cache' );
+		header( 'Expires: 0' );
+
+		// Send JSON response. Already encoded above; escaping would corrupt it.
+		// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+		echo $json_data;
 		exit;
     }
 
+	/**
+	 * Transient key prefix for the notice shown after an import reloads the page.
+	 */
+	const IMPORT_NOTICE_TRANSIENT = 'acknowledgify_import_notice';
+
+	/**
+	 * Per-user transient key for the pending import notice.
+	 *
+	 * Scoped to the current user so a second administrator browsing any admin
+	 * screen cannot consume the notice meant for whoever ran the import.
+	 *
+	 * @return string
+	 */
+	private static function import_notice_key() {
+		return self::IMPORT_NOTICE_TRANSIENT . '_' . get_current_user_id();
+	}
+
+	/**
+	 * Handle a settings import.
+	 *
+	 * Every failure path returns the same JSON shape -- a data.message string
+	 * alongside an accurate HTTP status -- so the client can report the real
+	 * reason instead of guessing.
+	 */
 	public static function acknowledgify_import_settings() {
-		if ( ! current_user_can('manage_options') ) {
-			wp_send_json_error(['message' => __('Permission denied.', 'acknowledgify')], 403);
+		if ( ! current_user_can( 'manage_options' ) ) {
+			wp_send_json_error( array( 'message' => __( 'Permission denied.', 'acknowledgify' ) ), 403 );
 		}
-		if ( $_SERVER['REQUEST_METHOD'] !== 'POST' ) {
-			wp_send_json_error(['message' => __('Invalid request method.', 'acknowledgify')], 405);
+
+		if ( ! isset( $_SERVER['REQUEST_METHOD'] ) || 'POST' !== $_SERVER['REQUEST_METHOD'] ) {
+			wp_send_json_error( array( 'message' => __( 'Invalid request method.', 'acknowledgify' ) ), 405 );
 		}
-		
-		if ( ! isset($_POST['acknowledgify_nonce']) ||
-			! wp_verify_nonce( sanitize_text_field( wp_unslash($_POST['acknowledgify_nonce']) ), 'acknowledgify_settings_nonce') ) {
-			wp_send_json_error(['message' => __('Security check failed.', 'acknowledgify')], 403);
+
+		if ( ! isset( $_POST['acknowledgify_nonce'] ) ||
+			! wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['acknowledgify_nonce'] ) ), 'acknowledgify_settings_nonce' ) ) {
+			wp_send_json_error( array( 'message' => __( 'Security check failed.', 'acknowledgify' ) ), 403 );
 		}
-		
-		// Check if 'settings' exists and is not empty
-		if (isset($_POST['settings']) && !empty($_POST['settings'])) {
-        
-			// Sanitize at the point of assignment (to avoid PHPCS error)
-			$raw_settings = sanitize_textarea_field(wp_unslash($_POST['settings'])); 
-	
-			// Decode the JSON string
-			$settings = json_decode($raw_settings, true);
-	
-			// Validate JSON format
-			if (json_last_error() === JSON_ERROR_NONE && is_array($settings)) {
-	
-				// Sanitize each setting deeply
-				$sanitized_array = array_map(function($item) {
-					return is_array($item) ? array_map('sanitize_text_field', $item) : sanitize_text_field($item);
-				}, $settings);
-	
-				// Update WordPress option
-				update_option('acknowledgify_settings', $sanitized_array);
-	
-				// Return success response
-				wp_send_json_success([
-					'message' => 'Settings imported and saved successfully.'
-				]);
-			} else {
-				// Invalid JSON format
-				wp_send_json_error('Invalid JSON format. Please check your file.');
-			}
-		} else {
-			// No settings provided
-			wp_send_json_error('No settings provided.');
+
+		// Read the payload once. It is a JSON document, so it cannot be passed
+		// through a string sanitiser before decoding without corrupting the
+		// serialisation format itself. The decoded values are sanitized per
+		// field by sanitize_settings() below, which also applies the key
+		// allow-list.
+		// phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- JSON payload; sanitized per field after decoding.
+		$raw_settings = isset( $_POST['settings'] ) ? wp_unslash( $_POST['settings'] ) : '';
+
+		if ( ! is_string( $raw_settings ) || '' === trim( $raw_settings ) ) {
+			wp_send_json_error( array( 'message' => __( 'No settings provided.', 'acknowledgify' ) ), 400 );
 		}
+
+		$settings = json_decode( $raw_settings, true );
+
+		if ( JSON_ERROR_NONE !== json_last_error() || ! is_array( $settings ) ) {
+			wp_send_json_error(
+				array( 'message' => __( 'Invalid JSON format. Please check your file.', 'acknowledgify' ) ),
+				400
+			);
+		}
+
+		// Run through the same sanitiser the settings form uses, which applies
+		// the key allow-list and the correct per-field treatment -- including
+		// wp_kses_post() for the multi-line Custom template, which the previous
+		// blanket sanitize_text_field() collapsed to a single line.
+		$sanitized_array = self::sanitize_settings( $settings );
+
+		// A file with no keys we recognise is not an Acknowledgify export.
+		$recognised = array_intersect( array_keys( $settings ), array_keys( $sanitized_array ) );
+
+		if ( empty( $recognised ) ) {
+			wp_send_json_error(
+				array( 'message' => __( 'No recognised Acknowledgify settings found in this file.', 'acknowledgify' ) ),
+				400
+			);
+		}
+
+		update_option( 'acknowledgify_settings', $sanitized_array );
+
+		// The client reloads so the form shows the imported values; carry the
+		// notice across that reload.
+		set_transient(
+			self::import_notice_key(),
+			array(
+				'type'    => 'success',
+				'message' => sprintf(
+					/* translators: %d is the number of settings imported. */
+					_n(
+						'Settings imported successfully. %d setting was applied.',
+						'Settings imported successfully. %d settings were applied.',
+						count( $recognised ),
+						'acknowledgify'
+					),
+					count( $recognised )
+				),
+			),
+			MINUTE_IN_SECONDS
+		);
+
+		wp_send_json_success(
+			array( 'message' => __( 'Settings imported and saved successfully.', 'acknowledgify' ) )
+		);
+	}
+
+	/**
+	 * Render the post-import admin notice, if one is pending.
+	 */
+	public static function render_import_notice() {
+		$notice = get_transient( self::import_notice_key() );
+
+		if ( empty( $notice['message'] ) ) {
+			return;
+		}
+
+		delete_transient( self::import_notice_key() );
+
+		$class = ( isset( $notice['type'] ) && 'success' === $notice['type'] )
+			? 'notice notice-success is-dismissible'
+			: 'notice notice-error is-dismissible';
+
+		printf(
+			'<div class="%1$s"><p>%2$s</p></div>',
+			esc_attr( $class ),
+			esc_html( $notice['message'] )
+		);
 	}
 }

@@ -3,9 +3,9 @@
 Contributors: madeneat
 Tags: acknowledgments, meta tags, footer links, humans.txt, credits
 Requires at least: 6.4
-Tested up to: 6.7
+Tested up to: 7.0.3
 Requires PHP: 8.0 
-Stable tag: 1.1.2
+Stable tag: 1.1.5
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 Website: https://acknowledgify.com/
