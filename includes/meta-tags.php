@@ -1,45 +1,87 @@
 <?php
 /**
- * meta-tags.php
+ * Acknowledgment meta tags in <head>.
  *
- * Injects meta tags into the head of the site.
+ * @package Acknowledgify
  */
 
-// Define a namespace for the plugin Meta_tags
 namespace Acknowledgify\Includes;
-use Acknowledgify\Includes\Helper;
 
 // Exit if accessed directly.
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-// Load constants
-require_once plugin_dir_path( __FILE__ ) . 'constants.php';
+/**
+ * Outputs acknowledgment meta tags.
+ */
+class Meta_Tags {
 
-class Meta_tags {
-    public static function add_meta_tags() {
-        if ( Helper::get_setting( 'enable_meta_tags', 0 ) == 1 ) {
-            $output = ''; // Initialize output variable
+	/**
+	 * Setting key => meta name attribute.
+	 *
+	 * None of these names are emitted by Yoast SEO, Rank Math, All in One SEO
+	 * or SEOPress in a stock configuration, so there is no duplicate-tag
+	 * conflict. If a particular setup ever does collide, drop the offending
+	 * key with the acknowledgify_meta_tags filter rather than editing here.
+	 *
+	 * @return array
+	 */
+	public static function get_tag_map() {
+		$map = array(
+			'meta_author'         => 'author',
+			'meta_designer'       => 'designer',
+			'meta_developer'      => 'developer',
+			'meta_copyright'      => 'copyright',
+			'meta_owner'          => 'owner',
+			'meta_publisher'      => 'publisher',
+			'meta_manage'         => 'managed-by',
+			'meta_power'          => 'powered-by',
+			'meta_acknowledgment' => 'acknowledgment',
+		);
 
-            // Concatenate meta tags using the helper function with constants
-            $output .= Helper::generate_meta_tag( ACKNOWLEDGIFY_META_AUTHOR, ACKNOWLEDGIFY_META_LABEL_AUTHOR );
-            $output .= Helper::generate_meta_tag( ACKNOWLEDGIFY_META_DESIGNER, ACKNOWLEDGIFY_META_LABEL_DESIGNER );
-            $output .= Helper::generate_meta_tag( ACKNOWLEDGIFY_META_DEVELOPER, ACKNOWLEDGIFY_META_LABEL_DEVELOPER );
-            $output .= Helper::generate_meta_tag( ACKNOWLEDGIFY_META_COPYRIGHT, ACKNOWLEDGIFY_META_LABEL_COPYRIGHT );
-            $output .= Helper::generate_meta_tag( ACKNOWLEDGIFY_META_OWNER, ACKNOWLEDGIFY_META_LABEL_OWNER );
-            $output .= Helper::generate_meta_tag( ACKNOWLEDGIFY_META_PUBLISHER, ACKNOWLEDGIFY_META_LABEL_PUBLISHER );
-            $output .= Helper::generate_meta_tag( ACKNOWLEDGIFY_META_MANAGE, ACKNOWLEDGIFY_META_LABEL_MANAGE );
-            $output .= Helper::generate_meta_tag( ACKNOWLEDGIFY_META_POWER, ACKNOWLEDGIFY_META_LABEL_POWER );
-            $output .= Helper::generate_meta_tag( ACKNOWLEDGIFY_META_ACKNOWLEDGMENT, ACKNOWLEDGIFY_META_LABEL_ACKNOWLEDGMENT );
-            
-            // Sanitize and output
-            echo wp_kses( $output, [
-                'meta' => [
-                    'name'    => [],
-                    'content' => [],
-                ],
-            ]);
-        }
-    }
+		/**
+		 * Filters the acknowledgment meta tags that may be output.
+		 *
+		 * Unset a key to suppress that tag entirely, for example to avoid a
+		 * clash with another plugin.
+		 *
+		 * @param array $map Setting key => meta name attribute.
+		 */
+		return (array) apply_filters( 'acknowledgify_meta_tags', $map );
+	}
+
+	/**
+	 * Print the tags. Only settings with a value produce a tag.
+	 *
+	 * @return void
+	 */
+	public static function add_meta_tags() {
+		if ( 1 !== (int) Helper::get_setting( 'enable_meta_tags', 0 ) ) {
+			return;
+		}
+
+		$output = '';
+
+		foreach ( self::get_tag_map() as $key => $meta_name ) {
+			$output .= Helper::generate_meta_tag( $key, $meta_name );
+		}
+
+		if ( '' === $output ) {
+			return;
+		}
+
+		// Each tag was built with esc_attr() on both attributes in
+		// Helper::generate_meta_tag(); the allow-list here is a second gate
+		// that guarantees nothing but meta name/content can ever be emitted.
+		echo wp_kses(
+			$output,
+			array(
+				'meta' => array(
+					'name'    => array(),
+					'content' => array(),
+				),
+			)
+		);
+	}
 }

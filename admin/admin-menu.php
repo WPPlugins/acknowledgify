@@ -1,25 +1,36 @@
 <?php
-// Define a namespace for the Admin_menu
+/**
+ * Admin menu registration.
+ *
+ * @package Acknowledgify
+ */
+
 namespace Acknowledgify\Admin;
 
-// Prevent direct access
+// Exit if accessed directly.
 if ( ! defined( 'ABSPATH' ) ) {
-    exit;
+	exit;
 }
 
+/**
+ * Registers the settings page under Settings.
+ */
 class Menu {
-    /**
-     * Register Acknowledgify Admin Menu
-     */
-    public static function register_admin_menu() {
-        add_options_page(
-            __( 'Acknowledgify Settings', 'acknowledgify' ),
-            __( 'Acknowledgify', 'acknowledgify' ),
-            'manage_options',
-            'acknowledgify',
-            [ 'Acknowledgify\Admin\Settings', 'render_settings_page' ]
-        );
-    }   
+
+	/**
+	 * Add the options page.
+	 *
+	 * @return void
+	 */
+	public static function register_admin_menu() {
+		add_options_page(
+			__( 'Acknowledgify Settings', 'acknowledgify' ),
+			__( 'Acknowledgify', 'acknowledgify' ),
+			'manage_options',
+			'acknowledgify',
+			array( Settings::class, 'render_settings_page' )
+		);
+	}
 }
 
-add_action( 'admin_menu', [ 'Acknowledgify\Admin\Menu', 'register_admin_menu' ] );
+add_action( 'admin_menu', array( Menu::class, 'register_admin_menu' ) );

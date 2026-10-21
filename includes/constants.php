@@ -1,66 +1,50 @@
 <?php
-// Prevent direct access
+/**
+ * Plugin-wide constants.
+ *
+ * Deliberately short. This file previously held every setting key, every field
+ * label and the humans.txt file header as define() calls. Two problems with
+ * that:
+ *
+ * 1. Constants are evaluated when the file loads, before the text domain is
+ *    available, so anything user-facing in here could never be translated.
+ *    The humans.txt header was output to every visitor in English regardless
+ *    of site language. Labels now live in Humans_txt::get_labels() and the
+ *    header in Humans_txt::get_header(), both resolved at call time.
+ * 2. A constant whose value equals its own name in lower case
+ *    (ACKNOWLEDGIFY_FREELANCER_NAME => 'freelancer_name') is indirection with
+ *    no payoff. Setting keys are now plain strings, declared once in
+ *    Helper::get_defaults().
+ *
+ * @package Acknowledgify
+ */
+
+// Exit if accessed directly.
 if ( ! defined( 'ABSPATH' ) ) {
-    exit;
+	exit;
 }
 
-// Get the site URL
-$site_url = get_site_url();
+/**
+ * Option name holding every plugin setting, as a single autoloaded row.
+ */
+define( 'ACKNOWLEDGIFY_OPTION', 'acknowledgify_settings' );
 
-// General Settings
-define( 'ACKNOWLEDGIFY_IMPORT_ACTION', "acknowledgify_import" );
-define( 'ACKNOWLEDGIFY_EXPORT_ACTION', "acknowledgify_export" );
+/**
+ * Current settings schema version.
+ *
+ * Bumped whenever the shape of the option changes, so Helper::migrate() knows
+ * what it is looking at. History:
+ *
+ *   1 - flat scalars only (1.0.0 to 1.1.5). Agency credits were four fixed
+ *       fields: agency_design, agency_development, agency_seo, agency_hosting.
+ *   2 - adds the repeatable `credits` array and folds those four fields into
+ *       it (1.2.0).
+ *   3 - separate agency_credits and freelancer_credits arrays (1.2.1).
+ */
+define( 'ACKNOWLEDGIFY_SCHEMA_VERSION', 3 );
 
-// Humans.txt header
-define( 'ACKNOWLEDGIFY_HUMANS_TXT_HEADER', "# humans.txt for {$site_url}\n# This file acknowledges the people behind this website\n# More about humans.txt: http://humanstxt.org/\n\n" );
-
-// Section headers and field labels are translatable and therefore cannot live
-// here: constants are evaluated at file load, before the text domain is
-// available. See Humans_txt::get_labels().
-
-// Define constants for Freelancer setting keys
-define( 'ACKNOWLEDGIFY_FREELANCER_NAME', 'freelancer_name' );
-define( 'ACKNOWLEDGIFY_FREELANCER_WEBSITE', 'freelancer_website' );
-define( 'ACKNOWLEDGIFY_FREELANCER_EMAIL', 'freelancer_email' );
-define( 'ACKNOWLEDGIFY_FREELANCER_LOCATION', 'freelancer_location' );
-define( 'ACKNOWLEDGIFY_FREELANCER_PROJECT', 'freelancer_project' );
-define( 'ACKNOWLEDGIFY_FREELANCER_ROLE', 'freelancer_role' );
-define( 'ACKNOWLEDGIFY_FREELANCER_THANKS_TO', 'freelancer_thanks_to' );
-
-
-// Define constants for Agency setting keys
-define( 'ACKNOWLEDGIFY_AGENCY_NAME', 'agency_name' );
-define( 'ACKNOWLEDGIFY_AGENCY_WEBSITE', 'agency_website' );
-define( 'ACKNOWLEDGIFY_AGENCY_CONTACT', 'agency_contact' );
-define( 'ACKNOWLEDGIFY_AGENCY_LOCATION', 'agency_location' );
-define( 'ACKNOWLEDGIFY_AGENCY_PROJECT', 'agency_project' );
-define( 'ACKNOWLEDGIFY_AGENCY_DESIGN', 'agency_design' );
-define( 'ACKNOWLEDGIFY_AGENCY_DEVELOPMENT', 'agency_development' );
-define( 'ACKNOWLEDGIFY_AGENCY_SEO', 'agency_seo' );
-define( 'ACKNOWLEDGIFY_AGENCY_HOSTING', 'agency_hosting' );
-define( 'ACKNOWLEDGIFY_AGENCY_THANKS', 'agency_thanks' );
-
-// Meta Fields Keys
-define( 'ACKNOWLEDGIFY_META_AUTHOR', 'meta_author' );
-define( 'ACKNOWLEDGIFY_META_DESIGNER', 'meta_designer' );
-define( 'ACKNOWLEDGIFY_META_DEVELOPER', 'meta_developer' );
-define( 'ACKNOWLEDGIFY_META_COPYRIGHT', 'meta_copyright' );
-define( 'ACKNOWLEDGIFY_META_OWNER', 'meta_owner' );
-define( 'ACKNOWLEDGIFY_META_PUBLISHER', 'meta_publisher' );
-define( 'ACKNOWLEDGIFY_META_MANAGE', 'meta_manage' );
-define( 'ACKNOWLEDGIFY_META_POWER', 'meta_power' );
-define( 'ACKNOWLEDGIFY_META_ACKNOWLEDGMENT', 'meta_acknowledgment' );
-
-// Define constants for each meta tag label
-define( 'ACKNOWLEDGIFY_META_LABEL_AUTHOR', 'author' );
-define( 'ACKNOWLEDGIFY_META_LABEL_DESIGNER', 'designer' );
-define( 'ACKNOWLEDGIFY_META_LABEL_DEVELOPER', 'developer' );
-define( 'ACKNOWLEDGIFY_META_LABEL_COPYRIGHT', 'copyright' );
-define( 'ACKNOWLEDGIFY_META_LABEL_OWNER', 'owner' );
-define( 'ACKNOWLEDGIFY_META_LABEL_PUBLISHER', 'publisher' );
-define( 'ACKNOWLEDGIFY_META_LABEL_MANAGE', 'managed-by' );
-define( 'ACKNOWLEDGIFY_META_LABEL_POWER', 'powered-by' );
-define( 'ACKNOWLEDGIFY_META_LABEL_ACKNOWLEDGMENT', 'acknowledgment' );
-
-// Alert messages formerly defined here were unused: the translated strings are
-// built inline in Settings::enqueue_admin_scripts() and passed to JavaScript.
+/**
+ * Action names used by the export and import handlers on admin-post.php.
+ */
+define( 'ACKNOWLEDGIFY_EXPORT_ACTION', 'acknowledgify_export' );
+define( 'ACKNOWLEDGIFY_IMPORT_ACTION', 'acknowledgify_import' );
