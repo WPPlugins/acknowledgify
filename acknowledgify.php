@@ -3,7 +3,7 @@
  * Plugin Name:       Acknowledgify
  * Plugin URI:        https://acknowledgify.com/
  * Description:       Give credit where it's due. Add credits and acknowledgments to the sites you build using humans.txt, meta tags and a footer link.
- * Version:           1.2.0
+ * Version:           1.2.1
  * Requires at least: 6.4
  * Requires PHP:      8.0
  * Author:            Made Neat
@@ -21,7 +21,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'ACKNOWLEDGIFY_VERSION', '1.2.0' );
+define( 'ACKNOWLEDGIFY_VERSION', '1.2.1' );
 define( 'ACKNOWLEDGIFY_PLUGIN_DIR', plugin_dir_path( __FILE__ ) );
 define( 'ACKNOWLEDGIFY_PLUGIN_FILE', __FILE__ );
 

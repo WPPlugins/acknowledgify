@@ -271,6 +271,26 @@ class Helper {
 	}
 
 	/**
+	 * Reduce a value to a space-separated list of CSS class names.
+	 *
+	 * Keeps only letters, digits, hyphens, underscores and spaces, so
+	 * "my-class another-class" is unchanged and anything that could break
+	 * out of a class attribute is removed. Output is escaped as well; this
+	 * is a second layer, applied on save and again on output so values
+	 * saved by older versions are cleaned too.
+	 *
+	 * @param mixed $value Raw value.
+	 * @return string
+	 */
+	public static function sanitize_css_classes( $value ) {
+		$value = is_scalar( $value ) ? (string) $value : '';
+		$value = (string) preg_replace( '/\s+/', ' ', $value );
+		$value = (string) preg_replace( '/[^A-Za-z0-9_\- ]/', '', $value );
+
+		return trim( (string) preg_replace( '/ {2,}/', ' ', $value ) );
+	}
+
+	/**
 	 * Format one setting as a "Label: value" humans.txt line.
 	 *
 	 * Placeholder tokens are resolved before the plain-text normalisation, so
@@ -293,7 +313,7 @@ class Helper {
 	 * @return string The formatted line including a trailing newline, or ''.
 	 */
 	public static function format_line( $label, $value ) {
-		$value = self::plain_text( Tokens::resolve( $value ) );
+		$value = self::plain_text( Tokens::resolve( $value, 'text' ) );
 		$label = self::plain_text( $label );
 
 		if ( '' === $value || '' === $label ) {

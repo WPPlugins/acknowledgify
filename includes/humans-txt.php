@@ -222,9 +222,9 @@ class Humans_Txt {
 		$output = '';
 
 		foreach ( Helper::get_credits() as $credit ) {
-			$role = Helper::plain_text( Tokens::resolve( $credit['role'] ) );
-			$name = Helper::plain_text( Tokens::resolve( $credit['name'] ) );
-			$url  = Helper::plain_text( Tokens::resolve( $credit['url'] ) );
+			$role = Helper::plain_text( Tokens::resolve( $credit['role'], 'text' ) );
+			$name = Helper::plain_text( Tokens::resolve( $credit['name'], 'text' ) );
+			$url  = Helper::plain_text( Tokens::resolve( $credit['url'], 'text' ) );
 
 			if ( '' === $role || '' === $name ) {
 				continue;
@@ -263,11 +263,17 @@ class Humans_Txt {
 
 		if ( 'custom' === $template ) {
 			// Plain-text response: the author's line breaks are preserved
-			// verbatim. Content is sanitised on input.
-			$output .= Helper::plain_text(
-				Tokens::resolve( (string) Helper::get_setting( 'humans_custom_content', '' ) ),
-				true
+			// verbatim. Content is sanitised on input with wp_kses_post(),
+			// which stores a typed "&" as "&amp;"; decode entities so the file
+			// shows what the author typed. Safe: the response is text/plain
+			// with nosniff, so nothing in it is parsed as HTML.
+			$custom = html_entity_decode(
+				(string) Helper::get_setting( 'humans_custom_content', '' ),
+				ENT_QUOTES | ENT_HTML5,
+				'UTF-8'
 			);
+
+			$output .= Helper::plain_text( Tokens::resolve( $custom, 'text' ), true );
 
 			return $output;
 		}

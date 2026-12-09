@@ -39,7 +39,7 @@ define( 'ACKNOWLEDGIFY_OPTION', 'acknowledgify_settings' );
  *       fields: agency_design, agency_development, agency_seo, agency_hosting.
  *   2 - adds the repeatable `credits` array and folds those four fields into
  *       it (1.2.0).
- *   3 - separate agency_credits and freelancer_credits arrays (1.2.1).
+ *   3 - separate agency_credits and freelancer_credits arrays (1.2.0).
  */
 define( 'ACKNOWLEDGIFY_SCHEMA_VERSION', 3 );
 

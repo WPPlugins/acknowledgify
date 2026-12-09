@@ -2,42 +2,42 @@
 # This file is distributed under the GPL-2.0-or-later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Acknowledgify 1.2.0\n"
-"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/acknowledgify\n"
-"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
-"Language-Team: LANGUAGE <LL@li.org>\n"
-"MIME-Version: 1.0\n"
-"Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-10-20T06:50:30+00:00\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"X-Generator: WP-CLI 2.12.0\n"
+"POT-Creation-Date: 2026-12-09T20:50:02+00:00\n"
+"Project-Id-Version: Acknowledgify 1.2.1\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/acknowledgify\n"
 "X-Domain: acknowledgify\n"
+"X-Generator: WP-CLI 3.0.1\n"
 
 #. Plugin Name of the plugin
-#: acknowledgify.php
+#: acknowledgify.php:3
 #: admin/admin-menu.php:28
 #: admin/admin-settings.php:586
 msgid "Acknowledgify"
 msgstr ""
 
 #. Plugin URI of the plugin
-#: acknowledgify.php
+#: acknowledgify.php:4
 msgid "https://acknowledgify.com/"
 msgstr ""
 
 #. Description of the plugin
-#: acknowledgify.php
+#: acknowledgify.php:5
 msgid "Give credit where it's due. Add credits and acknowledgments to the sites you build using humans.txt, meta tags and a footer link."
 msgstr ""
 
 #. Author of the plugin
-#: acknowledgify.php
+#: acknowledgify.php:9
 msgid "Made Neat"
 msgstr ""
 
 #. Author URI of the plugin
-#: acknowledgify.php
+#: acknowledgify.php:10
 msgid "https://madeneat.com.au"
 msgstr ""
 
@@ -658,80 +658,80 @@ msgstr ""
 msgid "You have reached the maximum number of credits."
 msgstr ""
 
-#: admin/admin-settings.php:1513
+#: admin/admin-settings.php:1515
 msgid "You do not have permission to export these settings."
 msgstr ""
 
-#: admin/admin-settings.php:1517
-#: admin/admin-settings.php:1576
+#: admin/admin-settings.php:1519
+#: admin/admin-settings.php:1578
 msgid "Invalid request method."
 msgstr ""
 
-#: admin/admin-settings.php:1522
-#: admin/admin-settings.php:1581
+#: admin/admin-settings.php:1524
+#: admin/admin-settings.php:1583
 msgid "Security check failed. Reload the settings page and try again."
 msgstr ""
 
-#: admin/admin-settings.php:1541
+#: admin/admin-settings.php:1543
 msgid "These settings could not be encoded for export."
 msgstr ""
 
-#: admin/admin-settings.php:1572
+#: admin/admin-settings.php:1574
 msgid "You do not have permission to import settings."
 msgstr ""
 
-#: admin/admin-settings.php:1595
+#: admin/admin-settings.php:1597
 msgid "No settings were sent."
 msgstr ""
 
-#: admin/admin-settings.php:1601
+#: admin/admin-settings.php:1603
 msgid "That file is too large to be an Acknowledgify export."
 msgstr ""
 
-#: admin/admin-settings.php:1607
+#: admin/admin-settings.php:1609
 msgid "That file is not valid JSON. Export it again from the other site."
 msgstr ""
 
-#: admin/admin-settings.php:1611
+#: admin/admin-settings.php:1613
 msgid "This export needs a newer version of Acknowledgify."
 msgstr ""
 
-#: admin/admin-settings.php:1620
+#: admin/admin-settings.php:1622
 msgid "No Acknowledgify settings were found in that file."
 msgstr ""
 
-#: admin/admin-settings.php:1629
+#: admin/admin-settings.php:1631
 msgid "Settings could not be saved. Please try again."
 msgstr ""
 
 #. translators: %d is the number of settings imported.
-#: admin/admin-settings.php:1640
+#: admin/admin-settings.php:1642
 #, php-format
 msgid "Settings imported. %d setting was applied."
 msgid_plural "Settings imported. %d settings were applied."
 msgstr[0] ""
 msgstr[1] ""
 
-#: admin/admin-settings.php:1652
+#: admin/admin-settings.php:1654
 msgid "Settings imported."
 msgstr ""
 
-#: includes/helpers.php:373
+#: includes/helpers.php:393
 #: includes/humans-txt.php:188
 msgid "Design"
 msgstr ""
 
-#: includes/helpers.php:374
+#: includes/helpers.php:394
 #: includes/humans-txt.php:189
 msgid "Development"
 msgstr ""
 
-#: includes/helpers.php:375
+#: includes/helpers.php:395
 #: includes/humans-txt.php:190
 msgid "SEO & Performance"
 msgstr ""
 
-#: includes/helpers.php:376
+#: includes/helpers.php:396
 #: includes/humans-txt.php:191
 msgid "Hosting & Maintenance"
 msgstr ""

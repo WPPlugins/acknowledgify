@@ -1367,12 +1367,14 @@ class Settings {
 			'meta_manage',
 			'meta_power',
 			'meta_acknowledgment',
-			'footer_custom_class',
 		);
 
 		foreach ( $text_keys as $key ) {
 			$clean[ $key ] = sanitize_text_field( (string) ( $input[ $key ] ?? '' ) );
 		}
+
+		// Class names only: this value ends up inside a class attribute.
+		$clean['footer_custom_class'] = Helper::sanitize_css_classes( $input['footer_custom_class'] ?? '' );
 
 		// URLs and email addresses.
 		$clean['freelancer_website'] = Tokens::sanitize_url( $input['freelancer_website'] ?? '' );

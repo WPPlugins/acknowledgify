@@ -2,9 +2,9 @@
 Contributors: madeneat
 Tags: credits, footer links, humans.txt, meta tags
 Requires at least: 6.4
-Tested up to: 7.1.3
+Tested up to: 7.2
 Requires PHP: 8.0
-Stable tag: 1.2.0
+Stable tag: 1.2.1
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -193,6 +193,22 @@ Through the Patchstack Vulnerability Disclosure Program, whose team validates an
 
 == Changelog ==
 
+= 1.2.1 =
+
+A maintenance release, tested with WordPress 7.2 and PHP 8.5, with one fix and one extra safeguard. No settings change.
+
+**Fixed**
+
+* **Ampersands in humans.txt.** A name like "Smith & Jones" now shows correctly in humans.txt instead of `Smith &amp; Jones`, whether it comes from `%%SiteTitle%%`, `%%SiteTagline%%` or the custom content box. Meta tags and the footer link already showed it correctly and are unchanged.
+
+**Security hardening**
+
+* **Footer custom class.** The custom CSS class field now keeps only letters, numbers, hyphens, underscores and spaces, on save, on import and when the footer is displayed. The value was already escaped on output; this is an extra layer. Valid class names are unchanged.
+
+**Compatibility**
+
+* Tested with WordPress 7.2 and PHP 8.5.
+
 = 1.2.0 =
 
 Credit anyone who worked on a site, reuse settings across your portfolio with placeholder tokens, and manage everything through an improved, accessible settings screen.
@@ -281,6 +297,9 @@ Back up your database and export settings before upgrading. Existing Agency role
 * Initial release.
 
 == Upgrade Notice ==
+
+= 1.2.1 =
+Tested with WordPress 7.2 and PHP 8.5. Fixes site names containing an ampersand in humans.txt and adds a safeguard to the footer custom class field. No settings change.
 
 = 1.2.0 =
 Adds independent Agency/Freelancer credits, placeholder tokens, an improved settings screen and nofollow footer links. Preserves existing Agency credits during upgrade. Back up your database and export settings before upgrading.

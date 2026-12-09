@@ -102,7 +102,7 @@ class Footer_Link {
 			return '';
 		}
 
-		$custom_class = (string) Helper::get_setting( 'footer_custom_class', '' );
+		$custom_class = Helper::sanitize_css_classes( Helper::get_setting( 'footer_custom_class', '' ) );
 
 		// ack-footer-link and any custom class are the stable hooks external
 		// CSS targets, so they are emitted unconditionally in both style modes.

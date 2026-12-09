@@ -173,10 +173,19 @@ class Tokens {
 	 * Unknown tokens are left alone rather than stripped, so a typo shows up
 	 * as %%SiteTitel%% in the preview instead of silently vanishing.
 	 *
-	 * @param string $text Text possibly containing tokens.
+	 * Some values come back from WordPress already HTML-encoded: the site
+	 * title and tagline are stored and displayed with entities, so a site
+	 * called "Smith & Jones" resolves to "Smith &amp; Jones". That is right
+	 * for the meta tags and the footer, which are HTML, but wrong for
+	 * humans.txt, which is plain text. Pass 'text' as the context there and
+	 * the token values (only the values, never the text around them) are
+	 * decoded back to the characters the site owner typed.
+	 *
+	 * @param string $text    Text possibly containing tokens.
+	 * @param string $context 'html' (default) or 'text' for plain-text output.
 	 * @return string
 	 */
-	public static function resolve( $text ) {
+	public static function resolve( $text, $context = 'html' ) {
 		$text = (string) $text;
 
 		if ( ! str_contains( $text, '%%' ) ) {
@@ -184,6 +193,15 @@ class Tokens {
 		}
 
 		$values = self::get_values();
+
+		if ( 'text' === $context ) {
+			$values = array_map(
+				static function ( $value ) {
+					return html_entity_decode( (string) $value, ENT_QUOTES | ENT_HTML5, 'UTF-8' );
+				},
+				$values
+			);
+		}
 
 		return (string) preg_replace_callback(
 			self::PATTERN,
