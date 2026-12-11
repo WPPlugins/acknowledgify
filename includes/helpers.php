@@ -273,21 +273,23 @@ class Helper {
 	/**
 	 * Reduce a value to a space-separated list of CSS class names.
 	 *
-	 * Keeps only letters, digits, hyphens, underscores and spaces, so
-	 * "my-class another-class" is unchanged and anything that could break
-	 * out of a class attribute is removed. Output is escaped as well; this
-	 * is a second layer, applied on save and again on output so values
-	 * saved by older versions are cleaned too.
+	 * Utility-class frameworks use colons, slashes, brackets, dots and more
+	 * (md:text-center, w-1/2, [mask-type:luminance]), so those are kept.
+	 * Only characters that could break out of the class attribute or start
+	 * markup are removed: quotes, backticks, backslashes, angle brackets
+	 * and control characters. Output is escaped as well; this is a second
+	 * layer, applied on save and again on output so values saved by older
+	 * versions are cleaned too.
 	 *
 	 * @param mixed $value Raw value.
 	 * @return string
 	 */
 	public static function sanitize_css_classes( $value ) {
 		$value = is_scalar( $value ) ? (string) $value : '';
-		$value = (string) preg_replace( '/\s+/', ' ', $value );
-		$value = (string) preg_replace( '/[^A-Za-z0-9_\- ]/', '', $value );
+		$value = (string) preg_replace( '/[\x00-\x1F\x7F]/', ' ', $value );
+		$value = (string) preg_replace( '/["\'`<>\\\\]/', '', $value );
 
-		return trim( (string) preg_replace( '/ {2,}/', ' ', $value ) );
+		return trim( (string) preg_replace( '/\s+/', ' ', $value ) );
 	}
 
 	/**

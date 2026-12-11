@@ -4,7 +4,7 @@ Tags: credits, footer links, humans.txt, meta tags
 Requires at least: 6.4
 Tested up to: 7.2
 Requires PHP: 8.0
-Stable tag: 1.2.1
+Stable tag: 1.2.2
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -193,6 +193,14 @@ Through the Patchstack Vulnerability Disclosure Program, whose team validates an
 
 == Changelog ==
 
+= 1.2.2 =
+
+A small fix for anyone styling the footer credit with their own CSS classes. No settings change.
+
+**Fixed**
+
+* **Footer custom class keeps utility classes.** Class names such as `md:text-center`, `w-1/2` or `!mt-0` are kept again. 1.2.1 removed everything except letters, numbers, hyphens and underscores; now only quotes, backticks, backslashes and angle brackets are removed, which still stops anything breaking out of the page markup. If you saved this field while on 1.2.1, check it still holds the classes you want.
+
 = 1.2.1 =
 
 A maintenance release, tested with WordPress 7.2 and PHP 8.5, with one fix and one extra safeguard. No settings change.
@@ -297,6 +305,9 @@ Back up your database and export settings before upgrading. Existing Agency role
 * Initial release.
 
 == Upgrade Notice ==
+
+= 1.2.2 =
+Footer custom classes such as md:text-center are kept again. If you saved this field in 1.2.1, check it still holds the classes you want. No settings change.
 
 = 1.2.1 =
 Tested with WordPress 7.2 and PHP 8.5. Fixes site names containing an ampersand in humans.txt and adds a safeguard to the footer custom class field. No settings change.

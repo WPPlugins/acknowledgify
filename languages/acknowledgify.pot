@@ -8,8 +8,8 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-09T20:50:02+00:00\n"
-"Project-Id-Version: Acknowledgify 1.2.1\n"
+"POT-Creation-Date: 2026-12-11T20:26:16+00:00\n"
+"Project-Id-Version: Acknowledgify 1.2.2\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/acknowledgify\n"
 "X-Domain: acknowledgify\n"
 "X-Generator: WP-CLI 3.0.1\n"
@@ -716,22 +716,22 @@ msgstr[1] ""
 msgid "Settings imported."
 msgstr ""
 
-#: includes/helpers.php:393
+#: includes/helpers.php:395
 #: includes/humans-txt.php:188
 msgid "Design"
 msgstr ""
 
-#: includes/helpers.php:394
+#: includes/helpers.php:396
 #: includes/humans-txt.php:189
 msgid "Development"
 msgstr ""
 
-#: includes/helpers.php:395
+#: includes/helpers.php:397
 #: includes/humans-txt.php:190
 msgid "SEO & Performance"
 msgstr ""
 
-#: includes/helpers.php:396
+#: includes/helpers.php:398
 #: includes/humans-txt.php:191
 msgid "Hosting & Maintenance"
 msgstr ""
